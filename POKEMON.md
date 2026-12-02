@@ -40,6 +40,12 @@ Use the dashboard's Testing page to create a Pokémon match with a
 draft and battle. Repeated `FALLBACK` messages indicate a model response
 or configuration problem and should be resolved before tournament play.
 
+The agent skips the model when only one legal action exists. On a doubles
+fallback it compares legal action pairs using revealed HP, type matchups,
+move accuracy, and spread or ally damage. These are rough estimates. If
+OpenAI's requested wait exceeds the available request time, the match
+process plays its fallback without immediately retrying.
+
 Stop the test process before starting the tournament process. Leave it running
 so it can pick up assigned matches.
 

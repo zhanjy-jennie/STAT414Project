@@ -961,3 +961,61 @@ def test_the_real_openai_provider_is_given_the_pokemon_timeout():
 
     assert seen[0] <= llm_agent.POKEMON_REQUEST_SECONDS
     assert seen[1] == providers.REQUEST_TIMEOUT_SECONDS
+
+
+def test_pokemon_agent_skips_the_model_for_forced_actions():
+    from functools import partial
+
+    from examples.llm import pokemon
+    from examples.pokemon_agent import PokemonAgent
+
+    provider = FakeProvider()
+    agent = PokemonAgent(provider, adapters={"doubles_turn": partial(pokemon.doubles_choice, tactical=True)})
+    draft = agent.choose_action(_state(*_draft("only"), phase="draft"), POKEMON)
+    turn = agent.choose_action(
+        _state(_doubles([_switch("Rotom")], [{"type": "pass"}], forced=(True, False))), POKEMON
+    )
+    assert draft.action.action_id == "draft_pick:only"
+    assert turn.action["slot_0"] == {"type": "switch", "species": "Rotom"}
+    assert provider.calls == []
+
+
+def test_tactical_fallback_splits_to_avoid_immunity_and_wasted_damage():
+    from functools import partial
+
+    from examples.llm import pokemon
+    from examples.pokemon_agent import PokemonAgent
+
+    provider = FakeProvider(ProviderError("offline"), ProviderError("offline"))
+    agent = PokemonAgent(provider, adapters={"doubles_turn": partial(pokemon.doubles_choice, tactical=True)})
+    normal = _move("tackle", [1, 2])
+    electric = {**_move("thunderbolt", [1, 2]), "move_type": "electric"}
+    turn = agent.choose_action(
+        _state(
+            _doubles([normal], [electric]),
+            observation={"opponent_active_pokemon": [
+                {"types": ["ghost", "water"], "current_hp_fraction": 0.2},
+                {"types": ["ground"], "current_hp_fraction": 0.2},
+            ]},
+        ),
+        POKEMON,
+    )
+    assert turn.action["slot_0"]["target"] == 2
+    assert turn.action["slot_1"]["target"] == 1
+
+
+def test_long_retry_after_falls_back_without_another_request():
+    from examples.llm.providers import OpenAIProvider
+
+    requests = []
+
+    def handler(request):
+        requests.append(request)
+        return httpx.Response(429, headers={"Retry-After": "1728"})
+
+    provider = OpenAIProvider("placeholder", transport=httpx.MockTransport(handler))
+    agent = _agent(provider)
+    state = _state(*_draft("a", "b"), phase="draft")
+    assert agent.choose_action(state, POKEMON).action.action_id == "draft_pick:a"
+    assert agent.choose_action(state, POKEMON).action.action_id == "draft_pick:a"
+    assert len(requests) == 1

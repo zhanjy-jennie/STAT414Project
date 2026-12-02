@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import json
 import os
+import time
 from typing import Protocol
 
 import httpx
@@ -22,6 +23,10 @@ REQUEST_TIMEOUT_SECONDS = 60.0
 
 class ProviderError(RuntimeError):
     """The model request failed or its reply wasn't a JSON object."""
+
+
+class ProviderCooldown(ProviderError):
+    """The service requested a retry delay longer than this decision allows."""
 
 
 class LLMProvider(Protocol):
@@ -58,6 +63,7 @@ class OpenAIProvider:
         transport: httpx.BaseTransport | None = None,
     ) -> None:
         self.model = model
+        self._retry_at = 0.0
         self._http = httpx.Client(
             base_url=base_url.rstrip("/"),
             headers={"Authorization": f"Bearer {api_key}"},
@@ -71,6 +77,8 @@ class OpenAIProvider:
     def complete_structured(
         self, messages: list[dict], schema_name: str, schema: dict, *, timeout: float | None = None
     ) -> dict:
+        if time.monotonic() < self._retry_at:
+            raise ProviderCooldown("OpenAI rate-limit cooldown is still active (HTTP 429).")
         body = {
             "model": self.model,
             "messages": messages,
@@ -90,6 +98,11 @@ class OpenAIProvider:
             response = self._http.post("/chat/completions", json=body, **extra)
         except httpx.HTTPError as exc:
             raise ProviderError(f"OpenAI request failed ({type(exc).__name__})") from None
+        if response.status_code == 429 and timeout is not None:
+            retry_after = response.headers.get("Retry-After", "")
+            if retry_after.isascii() and retry_after.isdecimal() and float(retry_after) >= timeout:
+                self._retry_at = time.monotonic() + float(retry_after)
+                raise ProviderCooldown("OpenAI requested a wait beyond the decision clock (HTTP 429).")
         if response.status_code != 200:
             raise ProviderError(f"OpenAI request failed (HTTP {response.status_code})")
         try:

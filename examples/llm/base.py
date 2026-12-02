@@ -32,6 +32,7 @@ class Choice:
     schema: dict
     build: Callable[[dict], Any]
     fallback: Callable[[], Any]
+    forced_action: Any = None
 
 
 # A structured-action adapter: given the template's legal action and the

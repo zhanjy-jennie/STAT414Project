@@ -1,9 +1,13 @@
 """LLM strategy for AltruAgent Pokémon doubles."""
 
+from functools import partial
+
 from dotenv import load_dotenv
 
+from examples.llm import pokemon
+
 from examples.llm.providers import LLMProvider, provider_from_env
-from examples.llm_agent import LLMAgent
+from examples.llm_agent import LLMAgent, STRUCTURED_ADAPTERS
 
 STRATEGY = """
 Win first. Among lines with comparable chances of winning, favor the one
@@ -30,6 +34,8 @@ by its matchup against specific opposing threats. Compare the actual sets,
 resistances, coverage, bulk, speed and support. A generally weaker Pokemon
 may be the best answer to a particular opponent.
 
+Apply Sunzi's idea of knowing both sides: use revealed sets and our actual
+options. Separate what is known from plausible opposing leads and reserves.
 From the revealed roster, identify likely opposing lead pairs and reserves.
 Compare a few plausible groups of four and their lead pairs. Assign the
 lowest-cost reliable answer to each threat, and preserve a scarce counter
@@ -54,6 +60,13 @@ HP, typing, status, boosts and revealed moves, items or abilities where
 available. Account for type effectiveness, immunities, STAB, accuracy, spread
 damage and action order including priority, speed control and Trick Room.
 Infer missing traits cautiously and avoid assuming exact damage or speed ties.
+
+Apply Sunzi's weak-points principle: threaten the exposed slot when the
+other foe is likely to Protect, resist the attack, or switch. If their key
+attacker cannot be safely hit, tie it up with one slot and use the other to
+take a knockout elsewhere. Use a defensive turn to restore a favorable
+position, such as pivoting into an immunity or waiting out their speed
+control while your partner applies pressure.
 
 Compare a few realistic pairs of legal actions:
 - Split attacks if both foes can be knocked out reliably. Aim a finishing
@@ -130,6 +143,17 @@ class PokemonStrategyProvider:
         )
 
 
-def create_agent() -> LLMAgent:
+class PokemonAgent(LLMAgent):
+    def _action_choice(self, state):
+        choice = super()._action_choice(state)
+        if choice.kind == "choose_action" and len(state.legal_actions) == 1:
+            choice.forced_action = choice.fallback()
+        return choice
+
+
+def create_agent() -> PokemonAgent:
     load_dotenv()
-    return LLMAgent(PokemonStrategyProvider(provider_from_env(default_model="gpt-6.2-sol")))
+    return PokemonAgent(
+        PokemonStrategyProvider(provider_from_env(default_model="gpt-6.2-sol")),
+        adapters={**STRUCTURED_ADAPTERS, "doubles_turn": partial(pokemon.doubles_choice, tactical=True)},
+    )

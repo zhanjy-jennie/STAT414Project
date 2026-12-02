@@ -20,6 +20,7 @@ from altruagent import GameState, LegalAction
 from examples import smoke_agent
 
 from .base import Choice, InvalidChoice, object_schema
+from .pokemon_tactics import rank_doubles
 
 
 def lineup_choice(action: LegalAction, state: GameState) -> Choice:
@@ -89,7 +90,7 @@ def _prompt_option(option: dict) -> dict:
     return shown
 
 
-def doubles_choice(action: LegalAction, state: GameState) -> Choice:
+def doubles_choice(action: LegalAction, state: GameState, *, tactical: bool = False) -> Choice:
     fallback = smoke_agent.choose_action(state, None)  # validates the template
     template = action.input["action"]
     slots = sorted(template["slots"], key=lambda slot: slot.get("slot", 0))
@@ -129,8 +130,18 @@ def doubles_choice(action: LegalAction, state: GameState) -> Choice:
             raise InvalidChoice("both slots cannot pass while a move or switch is available")
         return {"type": "doubles_turn", "slot_0": slot_0, "slot_1": slot_1}
 
+    forced_action = None
+    if tactical:
+        observation = state.raw.get("observation")
+        ranked, forced = rank_doubles(options, build, observation if isinstance(observation, dict) else {})
+        if ranked is not None:
+            fallback = ranked
+        if forced:
+            forced_action = ranked
+
     return Choice(
         kind="doubles_turn",
+        forced_action=forced_action,
         prompt={
             "slots": [
                 {

@@ -78,7 +78,7 @@ from altruagent import (
 )
 from examples.llm import hok, pokemon, redalert
 from examples.llm.base import AdapterFactory, Choice, InvalidChoice, UnsupportedStructuredAction, object_schema
-from examples.llm.providers import LLMProvider, ProviderError, provider_from_env
+from examples.llm.providers import LLMProvider, ProviderCooldown, ProviderError, provider_from_env
 
 # Structured-action adapters, by template type. A future game that needs one
 # adds its module's adapters here; ordinary-action games need nothing.
@@ -170,6 +170,8 @@ class LLMAgent:
             return self._realtime_player(context).choose_action(state, context)
         self._remember(state)
         choice = self._action_choice(state)
+        if choice.forced_action is not None:
+            return WithReasoning(choice.forced_action, "Only one legal action was available.")
         value, answer = self._ask(choice, state, context, counter="decision_calls")
         if value is None:
             self._log(f"[llm] {choice.kind}: FALLBACK to a default legal action (no valid model answer in time)")
@@ -274,6 +276,9 @@ class LLMAgent:
             try:
                 answer = self._provider.complete_structured(messages, choice.kind, choice.schema, **limit)
                 return choice.build(answer), answer
+            except ProviderCooldown as exc:
+                self._log(f"[llm] {choice.kind}: {exc}")
+                break
             except (ProviderError, InvalidChoice) as exc:
                 self._log(f"[llm] {choice.kind}: invalid model response (attempt {attempt}/{MAX_ATTEMPTS}): {exc}")
                 messages.append(
