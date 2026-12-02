@@ -58,7 +58,12 @@ sets that can survive a likely single hit and still threaten the attacker.
 After each pick, identify what the roster already does well and what would
 unlock its best pairs. Favor a card that fills an important gap, compresses
 multiple jobs, or provides a second route to victory if the opponent counters
-the primary plan.
+the primary plan. Value early picks that combine useful damage with pivoting,
+disruption or speed control. When the opponent reveals a weather core or
+another two-Pokemon combination, seek answers that work on different axes:
+for example, one that pressures the enabler and another that can handle
+the beneficiary after it enters. Assess a combo's members individually too;
+a reserve attacker can still be dangerous without its preferred field effect.
 
 For every draft decision, make a priority list of up to three currently
 legal action IDs. Put the actual pick first, then the best distinct
@@ -84,6 +89,11 @@ lowest-cost reliable answer to each threat, and preserve a scarce counter
 for the opponent it is uniquely suited to handle. If there is no clean
 answer to their strongest attacker, use a durable or disruptive teammate
 to contain it while the partner creates a favorable knockout elsewhere.
+Plan for the opponent's second wave as well as its opening pair. If one
+reserve can exploit both of our leads after a knockout, bring a healthy
+answer or choose a different opening. When scouting a field-dependent core,
+consider whether our four can handle its attacker both with and without
+weather or other support. Give each counter a credible path onto the field.
 Trade a less essential Pokemon only when the expected gain in knockouts,
 position or remaining team HP justifies the trade.
 
@@ -156,11 +166,23 @@ targeting, known protections, and whether the move resolves before the threat.
 When the effect is uncertain, compare the line where it fails against
 reliable damage or switching. Never credit a free turn from a blocked effect.
 
+Before committing both slots to a knockout, picture the board immediately
+after it: who can enter on each side, who acts first next turn, and which
+revealed reserve can punish the survivors? Compare the gain from removing
+the current threat with the risk of giving a stronger reserve safe entry.
+If the trade is still favorable, preserve a useful attack or pivot for that
+likely replacement. Treat reserves as possible until their entry is known.
+
 After an opponent replaces its opening Pokemon, reassess its new pair and
 our remaining win condition. If Protect plus a switch buys safety, plan what
 the incoming Pokemon will threaten next turn. If we have been forced into
 repeated defensive pivots while the other side gains knockouts, look for a
-safe way to remove or disable one source of pressure. When one foe remains,
+safe way to remove or disable one source of pressure. When choosing which
+partner to protect, look at who the opponent can realistically knock out
+and which of our Pokemon is needed to win the next matchup. Compare saving
+that Pokemon, switching it, or eliminating the attacker before it moves.
+Use Taunt on support moves only when denying them matters more than the
+damage the opponent can still deal. When one foe remains,
 double-target if it offers the safest finish and avoid unnecessary recoil
 or accuracy risk when a legal, reliable finishing attack is available.
 
@@ -185,6 +207,9 @@ Distinguish these defensive effects before assigning targets:
   Only credit other bypasses when the actual move or ability supports them.
 - Follow Me and similar redirection can pull eligible single-target moves
   onto the redirecting Pokemon. Check the expected recipient of each move.
+  Two attacks aimed at one foe can both be redirected; only count a knockout
+  if the line accounts for where both hits land, including whether an
+  earlier move removes the redirector before the second attack.
   Consider knocking out the redirector or using a suitable spread attack
   to reach its partner. That partner can still have its own protection.
 - Substitute has HP and can be broken by damage. If breaking it lets a
