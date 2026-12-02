@@ -80,6 +80,12 @@ pair that can execute its plan together immediately: attacker plus enabler
 when support creates a better opening, or two complementary attackers when
 both can safely pressure the board. Bring a reserve that can take over
 damage or control if the primary plan is stopped.
+Against a plausible Trick Room team, plan both how to stop the setter and
+how to play if Trick Room goes up. Check whether abilities such as Armor Tail
+block the proposed priority disruption. If the four chosen Pokemon rely on
+being faster, look for a bulky pivot, a slow attacker, a legal way to reverse
+Trick Room, or a reserve that can keep dealing damage under it. Check that the
+team can still make progress if its best early attacker is lost.
 Choose two leads that work together against several likely opposing leads.
 Watch for shared weaknesses to strong spread moves and consider whether both
 can survive the opening hits. Choose two reserves with concrete roles:
@@ -115,6 +121,27 @@ remaining HP and give extra weight to a reliable knockout. Adjust for
 revealed bulk, boosts, priority, Protect, and other effects the estimates
 omit. Missing estimates are unknown. A spread move's null target means it
 hits multiple eligible slots as listed, without manually choosing a victim.
+
+Before crediting damage to either partner, check whether it can actually act.
+Estimate order using move priority, revealed speed modifiers, and Trick Room.
+Consider the opponent's strongest credible single hit and a plausible double
+target into each slot. When a partner is likely to faint or be disabled before
+acting, compare double offense with Protect, a safe switch plus a partner
+attack, and an earlier knockout or disruption of the threatening foe. Credit
+only damage that the line is likely to deliver. An intentional trade is fine
+if the surviving partner can still execute a clear winning plan.
+
+When the opponent can set Trick Room, check which of our actions can prevent
+it before the setter moves. Account for Fake Out targeting the partner meant
+to stop the setter and for abilities that block opposing priority. If denial
+is unlikely, choose a line that leaves useful positions and reserves after
+Trick Room resolves. When it is active, track its remaining turns if known.
+Protect and pivot only if they buy a meaningful turn or preserve a key
+Pokemon. Pressure the setter or its slow attacker when safe, and avoid
+relying on consecutive Protects. If a Pokemon has only Protect available,
+use the legal options as evidence of the constraint without assuming the
+cause. If a safe switch is legal, compare recovering an attacking position
+with spending another turn on Protect.
 
 Compare a few realistic pairs of legal actions:
 - Compare both split assignments (slot 0 into foe A and slot 1 into foe B,

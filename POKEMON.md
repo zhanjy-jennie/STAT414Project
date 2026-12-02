@@ -8,7 +8,9 @@ important counters available for the threats they are best suited to handle.
 Draft and preview also weigh flexible team roles such as primary and secondary
 damage, defensive pivots, sustain, speed control, disruption, and field support.
 Each turn it reassesses the active opponents and coordinates both slots to seek faster, reliable
-knockouts. It presses a lead, preserves HP and looks for a comeback when
+knockouts. It checks whether each partner is likely to survive until its
+action and prepares for both denying and playing through opposing Trick Room.
+It presses a lead, preserves HP and looks for a comeback when
 behind, and protects a likely total-HP lead near match timeout. The starter retries invalid
 model outputs when time permits and logs a fallback if it must play a default.
 
