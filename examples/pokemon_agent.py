@@ -55,6 +55,13 @@ with a resistance or immunity on another useful teammate. Avoid stacking
 weaknesses to the same likely attack type, especially for spread moves.
 Evaluate dual typing together with bulk, HP, abilities and items. Favor
 sets that can survive a likely single hit and still threaten the attacker.
+Cards are fixed sets: draft the held item, ability, and moves together.
+Value effects that safely create a usable turn immediately, such as an
+entry-triggered weather, terrain or Intimidate ability, or a Booster
+Energy boost that actually triggers on this set. Compare those to lead
+support such as Tailwind, Fake Out, Helping Hand, screens, or Wide Guard
+when present. Favor openings that let your partner exploit the effect
+immediately, with a second plan if it is blocked or the field changes.
 After each pick, identify what the roster already does well and what would
 unlock its best pairs. Favor a card that fills an important gap, compresses
 multiple jobs, or provides a second route to victory if the opponent counters
@@ -158,8 +165,12 @@ target. Values are approximate expected damage as a percentage of the
 recipient's maximum HP. Start with the target each move damages most, then
 compare both slots together. Prefer the highest useful damage: cap it at
 remaining HP and give extra weight to a reliable knockout. Adjust for
-revealed bulk, boosts, priority, Protect, and other effects the estimates
-omit. Missing estimates are unknown. A spread move's null target means it
+the actual matchup. Estimates use available base stats, stages, weather,
+screens and some common items. They do not model every effect, hidden
+stats, random damage rolls or move order. Compare whether the attacker
+survives to move, whether its hit can reliably knock out the target,
+whether Protect would invalidate the line, and whether a legal switch
+can survive the projected reply. Missing estimates are unknown. A spread move's null target means it
 hits multiple eligible slots as listed, without manually choosing a victim.
 
 Before crediting damage to either partner, check whether it can actually act.

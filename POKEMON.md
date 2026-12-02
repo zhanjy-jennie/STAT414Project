@@ -50,7 +50,8 @@ or configuration problem and should be resolved before tournament play.
 
 The agent skips the model when only one legal action exists. On a doubles
 fallback it compares legal action pairs using revealed HP, type matchups,
-move accuracy, and spread or ally damage. These are rough estimates. If
+move accuracy, visible weather, stat boosts, screens, selected held items,
+and spread or ally damage. The model sees the same rough estimates. If
 OpenAI's requested wait exceeds the available request time, the match
 process plays its fallback without immediately retrying.
 

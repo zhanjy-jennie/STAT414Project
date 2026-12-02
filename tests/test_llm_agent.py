@@ -1073,3 +1073,28 @@ def test_pokemon_draft_logs_ranked_available_picks_without_changing_selected_act
     assert "[draft] Priority: Draft b > Draft c > Draft a" in logs
     assert "priority_list" in provider.calls[0]["schema"]["required"]
     assert "Draft c" not in result.reasoning_summary
+
+
+def test_damage_preview_accounts_for_sun_screens_and_sacred_sword():
+    from examples.llm import pokemon
+
+    fire = {**_move("flareblitz", [1]), "move_type": "fire"}
+    sword = {**_move("sacredsword", [1]), "move_type": "fighting"}
+    standard = {**_move("closecombat", [1]), "move_type": "fighting"}
+    state = _state(
+        _doubles([fire, sword, standard], [{"type": "pass"}]),
+        observation={
+            "weather": {"sunnyday": 1},
+            "opponent_side_conditions": {"reflect": 1},
+            "opponent_active_pokemon": [
+                {"types": ["normal"], "current_hp_fraction": 1, "boosts": {"def": 2}},
+                {},
+            ],
+        },
+    )
+    choice = pokemon.doubles_choice(state.legal_actions[0], state, tactical=True)
+    estimates = {
+        entry["move_id"]: entry["target_choices"][0]["estimated_foe_max_hp_pct"]["1"]
+        for entry in choice.prompt["move_damage_estimates"][0]["moves"]
+    }
+    assert estimates == {"flareblitz": 16.0, "sacredsword": 42.7, "closecombat": 21.3}
