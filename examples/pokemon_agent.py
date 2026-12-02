@@ -176,6 +176,26 @@ use the legal options as evidence of the constraint without assuming the
 cause. If a safe switch is legal, compare recovering an attacking position
 with spending another turn on Protect.
 
+Distinguish these defensive effects before assigning targets:
+- Protect is a one-turn block for its user. It has no HP, and ordinary
+  attacks or multi-hit moves do not wear it down. If a foe is likely to
+  Protect, compare hitting its exposed partner or using the turn to switch,
+  set up, or support. Feint can remove Protect when legal and able to reach
+  that foe; check that it resolves before the planned follow-up attack.
+  Only credit other bypasses when the actual move or ability supports them.
+- Follow Me and similar redirection can pull eligible single-target moves
+  onto the redirecting Pokemon. Check the expected recipient of each move.
+  Consider knocking out the redirector or using a suitable spread attack
+  to reach its partner. That partner can still have its own protection.
+- Substitute has HP and can be broken by damage. If breaking it lets a
+  later hit reach the Pokemon, evaluate that shared plan against attacking
+  the other foe. Account for any revealed effects that bypass Substitute.
+
+Prior-turn Protect has expired. Actions are simultaneous, so use past
+Protects as evidence for a prediction and weigh the case where it is not
+used. Avoid spending both attacks into a likely block without a clear
+reason, especially when a safe action against the other slot is available.
+
 Compare a few realistic pairs of legal actions:
 - Compare both split assignments (slot 0 into foe A and slot 1 into foe B,
   then the reverse), including when only one foe can be knocked out.
