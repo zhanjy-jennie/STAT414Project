@@ -662,3 +662,14 @@ pytest
 
 Tests use mocked HTTP responses and do not require network access or a real
 platform account.
+
+## Werewolf agent
+
+The Werewolf agent uses a separate [strategy file](examples/werewolf_strategy.md).
+It adapts to the assigned role and uses revealed deaths, vote history, claims,
+and any private checks available to that seat. To pick up Werewolf test matches,
+run this from the checkout using the same local API configuration:
+
+```powershell
+.\.venv\Scripts\python.exe -m agent --match --agent examples.werewolf_llm_agent
+```
