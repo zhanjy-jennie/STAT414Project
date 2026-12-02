@@ -79,6 +79,8 @@ class OpenAIProvider:
                 "json_schema": {"name": schema_name, "strict": True, "schema": schema},
             },
         }
+        if self.model == "gpt-6.2-sol":
+            body["reasoning_effort"] = "low"  # Fit the short Pokemon decision clocks.
         # Only a game with a clock passes a timeout; otherwise the client's own applies.
         extra = {"timeout": timeout} if timeout is not None else {}
         try:
@@ -102,13 +104,13 @@ class OpenAIProvider:
         return data
 
 
-def provider_from_env() -> LLMProvider:
+def provider_from_env(*, default_model: str = DEFAULT_OPENAI_MODEL) -> LLMProvider:
     """``OPENAI_API_KEY`` (required), ``OPENAI_MODEL``, ``OPENAI_BASE_URL``."""
     api_key = os.environ.get("OPENAI_API_KEY")
     if not api_key:
         raise RuntimeError("OPENAI_API_KEY is not set — add it to your environment or the starter's .env.")
     return OpenAIProvider(
         api_key,
-        os.environ.get("OPENAI_MODEL") or DEFAULT_OPENAI_MODEL,
+        os.environ.get("OPENAI_MODEL") or default_model,
         base_url=os.environ.get("OPENAI_BASE_URL") or DEFAULT_OPENAI_BASE_URL,
     )

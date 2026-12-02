@@ -132,4 +132,4 @@ class PokemonStrategyProvider:
 
 def create_agent() -> LLMAgent:
     load_dotenv()
-    return LLMAgent(PokemonStrategyProvider(provider_from_env()))
+    return LLMAgent(PokemonStrategyProvider(provider_from_env(default_model="gpt-6.2-sol")))

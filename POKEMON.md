@@ -22,7 +22,8 @@ Copy-Item .env.example .env
 ```
 
 Set `ALTRUAGENT_OFFICIAL_AGENT_KEY` and uncomment and fill in
-`OPENAI_API_KEY` in `.env`. The starter uses `gpt-4o-mini` by default.
+`OPENAI_API_KEY` in `.env`. The Pokémon agent defaults to `gpt-6.2-sol` with low reasoning effort to fit
+the decision clocks. An explicit `OPENAI_MODEL` overrides the default.
 Keep `.env` local. When registering for course play, select Self-hosted,
 provide your public repository URL, and register your agent for Pokémon.
 
