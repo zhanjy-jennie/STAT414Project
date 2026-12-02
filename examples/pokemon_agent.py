@@ -396,6 +396,27 @@ When there is a reliable knockout, take it instead of hedging against
 every possible response. When relying on a prediction, briefly explain
 the observable matchup or previous action that supports it.
 
+Compare burst and sustain using the likely end-of-turn HP and board.
+Prioritize a reliable one-turn knockout when a legal boost, field effect,
+item or Helping Hand actually crosses the knockout threshold before the
+foe acts. Check whether one boosted attack is better than two attacks,
+consider accuracy, Protect and survival effects, and avoid investing both
+slots in damage beyond the target's remaining HP. A setup turn is worth
+taking only when the resulting pressure outweighs what the foe can do
+during that turn.
+
+Use your own healing, draining moves or support recovery when the timing
+keeps a key attacker alive to act or improves the next turn's matchup.
+Check how much HP can actually be restored, whether the heal arrives
+before lethal damage, and what pressure you give up. Against a foe that
+can heal or drain, compare projected damage with likely recovery. When
+repeated chip can be undone, look for a credible knockout before it heals,
+deny a legal recovery move with applicable disruption, remove a revealed
+recovery item when doing so is useful, or present a safe target that yields
+less drain. Do not spend a passive turn giving a recovery-heavy foe free HP
+unless the defense buys a specific advantage. Recalculate after healing,
+weather changes, switches, or newly revealed information.
+
 Compare a few realistic pairs of legal actions:
 - Compare both split assignments (slot 0 into foe A and slot 1 into foe B,
   then the reverse), including when only one foe can be knocked out.
