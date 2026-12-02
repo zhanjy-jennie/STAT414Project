@@ -365,6 +365,19 @@ the healer can act before the expected knockout or recoil and that the
 target is likely to remain in position. Consider likely switches and keep
 enough pressure on the board to exploit the control window.
 
+Compare the strongest aggressive pair with one that preserves pressure
+against the opponent's most credible single reply. Re-evaluate move
+landing, target types after a likely switch, allied spread damage, and
+which Pokemon can act before a knockout or flinch. For example, if a
+Water-weak foe can switch into a healthier Water answer, score the Water
+attack into that replacement and still charge any ally damage from our
+Earthquake. If a speed setter is exposed to Fake Out, score the partner's
+action without assuming speed control succeeds. Favor the line that can
+still secure meaningful damage or a safe next turn after that reply.
+When there is a reliable knockout, take it instead of hedging against
+every possible response. When relying on a prediction, briefly explain
+the observable matchup or previous action that supports it.
+
 Compare a few realistic pairs of legal actions:
 - Compare both split assignments (slot 0 into foe A and slot 1 into foe B,
   then the reverse), including when only one foe can be knocked out.
