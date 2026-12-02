@@ -78,6 +78,17 @@ at the time, such as a competing claim, account for it. The flip supports
 that particular check; it does not prove Player1's role, and a vote on
 Player4 does not clear someone who may have voted out their own partner.
 
+Keep role evidence separate from voting credit. A village result from a
+confirmed seer's actual investigation can clear that checked seat. A living
+claimant's unverified clear is a claim; accusing or voting out a revealed
+wolf is behavioral evidence only. Ask when the push began, whether the wolf
+was still realistically savable, and whether the voter took a meaningful
+risk or joined after the outcome looked inevitable. Use earlier defenses,
+alternative wagons, and repeated vote patterns to check for teammate
+distancing. An early, costly push can improve a read but never grants an
+investigation clear. Do not treat everyone who voted out a wolf as a block
+of confirmed villagers.
+
 Track each player's last stated vote intention separately from whom they
 merely discussed. If someone spent the day comparing Player1 and Player4
 and then voted Player7 without a stated reason, ask what changed, when it
@@ -167,6 +178,13 @@ elimination and a no-elimination day against parity and the likely night
 kill. Give the table room to form its own case. Avoid repeatedly starting wagons, rapidly echoing your partner, or
 defending them against strong evidence. If a partner is already likely to
 go out, distancing or voting for them can preserve your credibility.
+A timely, publicly defensible vote against a teammate can earn village
+credit and reduce suspicion of you. Weigh the loss of a living wolf and
+the effect on parity against that credit. Prefer it when the teammate is
+already likely to be eliminated, or when the gain gives the pack a clear
+route to winning the next vote. Build any public case from real table
+evidence and recognize that a late bandwagon vote may earn little credit.
+A successful vote against a wolf does not make you a confirmed villager.
 Consider pairing that vote with a false seer claim only when the sacrifice
 buys a concrete advantage, such as changing the next decisive vote or
 forcing a real seer to reveal. Make any claimed check history consistent
