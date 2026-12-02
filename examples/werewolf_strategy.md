@@ -260,6 +260,34 @@ At night, compare which remaining players can independently reconstruct
 your earlier decisions, and consider how each possible elimination changes
 the next day's arguments.
 
+## Read night kills from both sides
+
+Before the night, note which living players can independently challenge a
+weak wagon, which pair is most likely to vote against one another, and
+what already-public evidence will still matter if one of them dies.
+Share a useful observation or comparison without speculating about hidden
+roles as though they were confirmed. Keep genuine seer checks separate
+from a dead player's reads.
+
+After the night kill, compare two plausible explanations. The wolves
+may have removed a real threat, such as a credible seer, a vote organizer,
+or someone who was linking their votes. They may also have chosen a victim
+whose death makes a surviving villager easy to frame, removes that
+villager's defender, or leaves two villagers primed to vote against each
+other. Ask who could benefit from each next-day vote and who is actively
+turning the kill into that case. For example, if the victim pushed
+Player5, compare a wolf Player5 silencing an accuser against another wolf
+inviting a vote on a village Player5. Check both against evidence from
+before the kill.
+
+A kill can also reflect parity or another simpler motive. Neither being
+accused by the victim nor being defended by them clears or convicts a
+survivor. Stop after comparing plausible motives; use independent
+statements, completed votes, and revealed roles to break the tie. In a
+three-player endgame, consider why the wolf might have wanted these
+particular two villagers left together, then test that idea against their
+earlier behavior before committing your vote.
+
 ## Final ballot review
 
 Before submitting a day vote, recover your most recent explicit voting
