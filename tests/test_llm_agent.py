@@ -1033,9 +1033,7 @@ def test_damage_preview_identifies_best_target_and_retains_legal_options():
         ]},
     )
     choice = pokemon.doubles_choice(state.legal_actions[0], state, tactical=True)
-    estimate = choice.prompt["move_damage_estimates"][0]["moves"][0]
-    assert estimate["highest_damage_foe_slots"] == [2]
-    assert estimate["target_choices"][0]["estimated_foe_max_hp_pct"] == {"1": 0}
+    assert choice.prompt["move_damage_estimates"] == [[[0, 2, 100, 0, 64, 0]], []]
     assert choice.fallback()["slot_0"]["target"] == 2
     assert choice.build({"slot_0": {"option": 0, "target": 1},
                          "slot_1": {"option": 0, "target": None}})["slot_0"]["target"] == 1
@@ -1093,8 +1091,26 @@ def test_damage_preview_accounts_for_sun_screens_and_sacred_sword():
         },
     )
     choice = pokemon.doubles_choice(state.legal_actions[0], state, tactical=True)
-    estimates = {
-        entry["move_id"]: entry["target_choices"][0]["estimated_foe_max_hp_pct"]["1"]
-        for entry in choice.prompt["move_damage_estimates"][0]["moves"]
-    }
-    assert estimates == {"flareblitz": 16.0, "sacredsword": 42.7, "closecombat": 21.3}
+    assert choice.prompt["move_damage_estimates"] == [
+        [[0, 1, 100, 16, 0, 0], [1, 1, 100, 43, 0, 0], [2, 1, 100, 21, 0, 0]],
+        [],
+    ]
+
+
+def test_damage_preview_separates_accuracy_and_accounts_for_low_hp_eruption():
+    from examples.llm import pokemon
+
+    eruption = {**_move("eruption", [1]), "move_type": "fire", "base_power": 150}
+    risky = {**_move("fireblast", [1]), "move_type": "fire", "base_power": 150, "accuracy": 50}
+    state = _state(
+        _doubles([eruption, risky], [{"type": "pass"}]),
+        observation={
+            "active_pokemon": [{"current_hp_fraction": 0.5}, {}],
+            "opponent_active_pokemon": [{"current_hp_fraction": 1}, {}],
+        },
+    )
+    choice = pokemon.doubles_choice(state.legal_actions[0], state, tactical=True)
+    assert choice.prompt["move_damage_estimates"] == [
+        [[0, 1, 100, 30, 0, 0], [1, 1, 50, 60, 0, 0]],
+        [],
+    ]

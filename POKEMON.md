@@ -51,7 +51,10 @@ or configuration problem and should be resolved before tournament play.
 The agent skips the model when only one legal action exists. On a doubles
 fallback it compares legal action pairs using revealed HP, type matchups,
 move accuracy, visible weather, stat boosts, screens, selected held items,
-and spread or ally damage. The model sees the same rough estimates. If
+and spread or ally damage. The model sees a compact table that separates
+base accuracy from estimated damage on hit. The values are rough estimates,
+not exact damage rolls. When the live state includes an opponent's public
+explanation, the model checks it against actual play before using it. If
 OpenAI's requested wait exceeds the available request time, the match
 process plays its fallback without immediately retrying.
 

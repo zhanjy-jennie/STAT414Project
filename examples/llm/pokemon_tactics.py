@@ -123,22 +123,26 @@ def _damage_modifier(move_id, category, move_type, attacker, defender, screens):
     return modifier
 
 
+def _accuracy(move, option):
+    value = move.get("accuracy", option.get("accuracy"))
+    if not isinstance(value, (int, float)) or isinstance(value, bool):
+        return 1
+    return max(0, min(1, value / 100 if value > 1 else value))
+
+
 def _attack(option, move, target, attacker, ally, foes, weather, screens, ally_screens):
     power = move.get("base_power") or option.get("base_power") or 0
     if not isinstance(power, (int, float)) or power <= 0:
         return (0, 0), 0
     move_type = _id(move.get("type") or option.get("move_type"))
-    accuracy = move.get("accuracy", option.get("accuracy"))
-    if isinstance(accuracy, (int, float)) and not isinstance(accuracy, bool):
-        accuracy = accuracy / 100 if accuracy > 1 else accuracy
-    else:
-        accuracy = 1
     spread = _id(move.get("target") or option.get("target"))
     stab = 1.5 if move_type in map(_id, attacker.get("types") or []) else 1
     move_id = _id(option.get("move_id"))
     category = _id(move.get("category") or option.get("category"))
     # A rough damage fraction for ranking, without hidden stats or exact KO claims.
-    damage = 0.004 * power * stab * max(0, min(1, accuracy))
+    damage = 0.004 * power * stab
+    if move_id in {"eruption", "waterspout", "dragonenergy"}:
+        damage *= _hp(attacker)
     if weather & {"sunnyday", "sun", "harshsunlight"} and move_type in {"fire", "water"}:
         damage *= 1.5 if move_type == "fire" or move_id == "hydrosteam" else 0.5
     elif weather & {"raindance", "rain"} and move_type in {"fire", "water"}:
@@ -185,44 +189,22 @@ def rank_doubles(options, build, observation):
         utility = 0.02 if option["type"] == "move" else 0
         priority = move.get("priority", option.get("priority", 0))
         early_pressure = isinstance(priority, (int, float)) and priority > 0
-        return damage, friendly, utility, early_pressure
+        return damage, friendly, utility, early_pressure, _accuracy(move, option)
 
     choices = [list(_choices(slot)) for slot in options]
     scored = [[evaluate(slot, answer) for answer in choices[slot]] for slot in range(2)]
+    # Slot-indexed rows refer to the original legal option indices, avoiding repeated names.
     damage_preview = []
     for slot, answers in enumerate(choices):
-        moves = {}
-        for answer, (damage, friendly, _, _) in zip(answers, scored[slot]):
-            index = answer["option"]
-            option = options[slot][index]
-            if option["type"] != "move":
+        rows = []
+        for answer, (damage, friendly, _, _, accuracy) in zip(answers, scored[slot]):
+            if not any(damage) and not friendly:
                 continue
-            targets = {
-                str(i + 1): round(hit * 100, 1)
-                for i, (hit, foe) in enumerate(zip(damage, foes))
-                if foe and hp[i] > 0 and (hit > 0 or answer["target"] == i + 1)
-            }
-            if not targets:
-                continue
-            entry = moves.setdefault(index, {
-                "option": index, "move_id": option["move_id"], "target_choices": [],
-            })
-            entry["target_choices"].append({
-                "target": answer["target"],
-                "estimated_foe_max_hp_pct": targets,
-                "estimated_ally_max_hp_pct": round(friendly * 100, 1),
-            })
-        for entry in moves.values():
-            hits = [
-                (amount, int(foe))
-                for choice in entry["target_choices"]
-                for foe, amount in choice["estimated_foe_max_hp_pct"].items()
-            ]
-            highest = max(amount for amount, _ in hits)
-            entry["highest_damage_foe_slots"] = sorted({
-                foe for amount, foe in hits if amount == highest and amount > 0
-            })
-        damage_preview.append({"slot": slot, "moves": list(moves.values())})
+            rows.append([
+                answer["option"], answer["target"], round(100 * accuracy),
+                round(100 * damage[0]), round(100 * damage[1]), round(100 * friendly),
+            ])
+        damage_preview.append(rows)
 
     best_action, best_score, first_action, forced = None, float("-inf"), None, True
     for i, j in product(range(len(choices[0])), range(len(choices[1]))):
@@ -233,16 +215,26 @@ def rank_doubles(options, build, observation):
         if first_action is None:
             first_action = action
         forced = forced and action == first_action
-        left, left_friendly, left_utility, left_priority = scored[0][i]
-        right, right_friendly, right_utility, right_priority = scored[1][j]
-        score = left_utility + right_utility - 1.5 * (left_friendly + right_friendly)
+        left, left_friendly, left_utility, left_priority, left_accuracy = scored[0][i]
+        right, right_friendly, right_utility, right_priority, right_accuracy = scored[1][j]
+        score = left_utility + right_utility
+        score -= 1.5 * (left_friendly * left_accuracy + right_friendly * right_accuracy)
         for hit_left, hit_right, remaining, foe in zip(left, right, hp, foes):
-            total = hit_left + hit_right
-            score += min(total, remaining)
-            if foe and 0 < remaining <= total:
-                score += 0.55
-                if (left_priority and hit_left >= remaining) or (right_priority and hit_right >= remaining):
-                    score += 0.08
+            both = left_accuracy * right_accuracy
+            outcomes = (
+                (hit_left, left_accuracy - both),
+                (hit_right, right_accuracy - both),
+                (hit_left + hit_right, both),
+            )
+            for amount, probability in outcomes:
+                score += probability * min(amount, remaining)
+                if foe and amount >= remaining > 0:
+                    score += probability * 0.55
+            if foe and remaining > 0:
+                if left_priority and hit_left >= remaining:
+                    score += left_accuracy * 0.08
+                if right_priority and hit_right >= remaining:
+                    score += right_accuracy * 0.08
         if score > best_score:
             best_action, best_score = action, score
     return best_action, forced and best_action is not None, damage_preview

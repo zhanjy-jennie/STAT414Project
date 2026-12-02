@@ -137,7 +137,7 @@ def doubles_choice(action: LegalAction, state: GameState, *, tactical: bool = Fa
         ranked, forced, estimates = rank_doubles(
             options, build, observation if isinstance(observation, dict) else {}
         )
-        if any(slot["moves"] for slot in estimates):
+        if any(estimates):
             damage_preview = {"move_damage_estimates": estimates}
         if ranked is not None:
             fallback = ranked
