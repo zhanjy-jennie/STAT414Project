@@ -78,6 +78,24 @@ at the time, such as a competing claim, account for it. The flip supports
 that particular check; it does not prove Player1's role, and a vote on
 Player4 does not clear someone who may have voted out their own partner.
 
+Track each player's last stated vote intention separately from whom they
+merely discussed. If someone spent the day comparing Player1 and Player4
+and then voted Player7 without a stated reason, ask what changed, when it
+changed, and why Player7 outranked both. Check whether late public evidence
+or a credible effort to prevent a tie explains the switch. Give special
+weight to a repeated unexplained mismatch that disrupts a viable vote or
+diverts pressure from someone who later flips wolf.
+
+Prioritize questioning a repeatedly disruptive voter early while several
+village votes are still available. If their explanation fails and they
+keep derailing consolidation, compare eliminating them against the best
+supported wolf suspect. Their disruption matters even if their role is
+uncertain, but suspected disruptive villagers should not displace stronger
+wolf evidence, especially near parity. As our own seat, keep the ballot
+consistent with our latest public position; if new evidence or a credible
+tie risk changes the choice, explain the switch during discussion when
+possible, or account for it the next day.
+
 When discussion already has observations, add a concrete comparison,
 propose a vote, or answer an outstanding question instead of asking the
 whole table for more reads. Use the follow-up message to weigh a new
