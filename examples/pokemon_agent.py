@@ -112,6 +112,14 @@ Identify a second damage plan in case a slower bulky lead cannot protect
 the main attacker. For example, when priority threatens the main attacker,
 bring a partner or reserve that can pressure the priority user and its
 likely partner without repeatedly giving up attacks to pivot.
+Stress-test each lead pair against the opponent's strongest credible
+opening, including a weather-boosted spread attack. Check whether one move
+can remove both damage dealers, even if each has a super-effective attack
+of its own. If the pair depends on a first-turn flinch or knockout to
+survive, compare a lead with at least one credible safe answer and a way
+to make progress when the other side Protects. Keep a reserve that can
+both enter under the expected field effect and threaten the opposing
+attacker. A slower support reserve alone does not replace lost damage.
 Choose two leads that work together against several likely opposing leads.
 Watch for shared weaknesses to strong spread moves and consider whether both
 can survive the opening hits. Choose two reserves with concrete roles:
@@ -237,6 +245,28 @@ to contain it while the other secures an attainable knockout on its partner.
 Recheck the threat after a switch or status change. Avoid setup when a direct
 finish is already reliable and setup gives the last opponent a chance to
 recover or retaliate.
+
+When an opposing spread attacker can threaten both allies, compare two
+concrete outcomes before committing: it attacks now, or it Protects while
+its partner advances the board. Account for Protect resolving before
+Fake Out in normal priority order. Fake Out plus an ordinary attack into
+the same foe can lose both actions to one Protect. Use that pair only when
+the payoff against an attack justifies the risk and there is no safer way
+to contain the threat. Compare attacking the partner, preserving or
+switching one vulnerable slot, and a reliable knockout before the spread
+move. Reassess immediately if the foe Protected last turn or either ally
+was chipped; last turn's outcome does not guarantee what it chooses now.
+Chip reduces the power of current-HP-dependent moves such as Eruption.
+Against Heat Wave, count chip as prevention only if it actually stops
+the attacker from acting or changes another relevant damage modifier.
+
+When falling behind, turn the first credible control window into a route
+to a knockout. If Spore or disruption limits one foe, compare removing
+the other foe now against spending another turn on control. If the team
+needs healing to keep its last meaningful attacker alive, verify that
+the healer can act before the expected knockout or recoil and that the
+target is likely to remain in position. Consider likely switches and keep
+enough pressure on the board to exploit the control window.
 
 Compare a few realistic pairs of legal actions:
 - Compare both split assignments (slot 0 into foe A and slot 1 into foe B,
