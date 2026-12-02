@@ -167,6 +167,25 @@ during discussion, coordinate privately on a target and a backup, using
 seat numbers. The most-named target dies; disagreement can resolve toward
 the lower seat. Re-evaluate if the planned target dies or becomes illegal.
 
+When the night kill does not already secure parity, compare at least two
+legal targets by projecting the next day's vote. For each, consider what
+the victim's revealed role will do to their public reads, which living
+villager could plausibly become the next elimination, and who can dispute
+that case or unite the village. A target is especially valuable when
+removing them both deprives a vulnerable villager of a credible defender
+and leaves an existing, defensible alternative vote on that villager.
+Alternatively, a victim's public comparison may put a living villager
+under predictable scrutiny after the flip. Use the actual discussion and
+vote history to judge whether either effect is plausible.
+
+Check the reverse explanation: the kill may expose a wolf the victim
+had been investigating, make a planned framing attempt obvious, or give
+two survivors a shared reason to vote the last wolf. A revealed villager's
+suspicions are not verified checks. Prefer the night kill that leaves the
+best credible next-day vote, while weighing actionable seer checks and
+the chance of immediate parity. If the kill ends the game at parity, take
+the win without depending on a future vote.
+
 By day, influence the vote with a specific public observation, a question,
 or a plausible alternative target. Use the same public standard for
 different seats. Pushing a weak elimination just for the sake of an
