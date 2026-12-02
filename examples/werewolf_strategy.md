@@ -260,6 +260,39 @@ At night, compare which remaining players can independently reconstruct
 your earlier decisions, and consider how each possible elimination changes
 the next day's arguments.
 
+## Three consecutive days without a vote elimination
+
+Track the consecutive resolved day votes without an elimination. Use a
+server counter if provided; otherwise use completed tallies and recorded
+causes. A tied top tally or all-abstain vote can extend the streak. A
+successful vote elimination resets it. Do not count night deaths, partial
+tallies, or a resignation day as an ordinary no-elimination day. If the
+visible history is incomplete, distinguish a possible streak from a
+confirmed one.
+
+As wolf, when two consecutive days have ended without an elimination,
+compare how each legal ballot affects the likely highest vote totals.
+Abstain if withholding your vote is the best way to preserve an expected
+tie or keep an all-abstain result. Vote for a viable alternative if one
+additional vote can tie the leading candidate. Do not assume abstention
+creates a tie; a single counted vote can eliminate a player if it leads.
+A legal vote on a wolf partner is an option only if it creates a better
+route to winning under plausible alternative tallies; it can also
+accidentally eliminate your partner and reset the streak. Night kills
+cannot target a wolf and do not create a daytime tie. If another legal
+line reaches parity more reliably, choose it.
+
+As village, warn the table explicitly once two qualifying days have
+passed: another tied or all-abstain vote gives wolves the win. Name a
+living, legal suspect with the strongest defensible case, ask specific
+living seats to join, and ask likely alternative voters which candidate
+they can support to avoid a tie. Recheck the plausible totals including
+your own ballot. Use the next message to propose one concrete ballot
+and seek commitments if the table remains divided. On earlier days,
+state the streak if discussion is drifting toward another no-elimination
+result. Ballots are hidden; commitments guide coordination and do not
+guarantee the final tally.
+
 ## Read night kills from both sides
 
 Before the night, note which living players can independently challenge a
