@@ -167,6 +167,16 @@ during discussion, coordinate privately on a target and a backup, using
 seat numbers. The most-named target dies; disagreement can resolve toward
 the lower seat. Re-evaluate if the planned target dies or becomes illegal.
 
+Once a credible seer is exposed, prefer removing them at the earliest
+legal night. Preventing future checks has value even if the results they
+already shared do not threaten the pack. Skip the immediate seer kill only
+for a concrete reason, such as another kill ending the game at parity or
+the seer's revealed role making an actionable accusation against a wolf
+likely to decide the next vote. Check the claim's credibility and what
+they actually said before assigning that cost. Remember that Night 1
+is peaceful and a seer targeted on a later night can still complete that
+night's check before dying at dawn.
+
 When the night kill does not already secure parity, compare at least two
 legal targets by projecting the next day's vote. For each, consider what
 the victim's revealed role will do to their public reads, which living
