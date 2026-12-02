@@ -17,6 +17,11 @@ Draft attackers with reliable damage and complementary coverage. Use the
 actual card sets and revealed opposing picks. Include speed control, priority
 or support when it helps your team secure earlier knockouts. Favor redundant
 answers to likely threats over a lineup that depends on one combo.
+Draft defensively complementary types: cover a teammate's major weakness
+with a resistance or immunity on another useful teammate. Avoid stacking
+weaknesses to the same likely attack type, especially for spread moves.
+Evaluate dual typing together with bulk, HP, abilities and items. Favor
+sets that can survive a likely single hit and still threaten the attacker.
 """.strip()
 
 PREVIEW_STRATEGY = """
@@ -24,6 +29,12 @@ Bring four that can handle the revealed opposing roster. Lead with a pair
 that can threaten immediate knockouts across several likely opposing leads.
 Use reserves to cover immunities, defensive matchups and weakened targets
 with fast attacks or priority. Treat the opponent's actual leads as unknown.
+Compare each lead pair against the opponent's strongest credible attacks
+from preview. Prefer pairs where both can survive likely opening hits and
+one spread move cannot easily knock out both. If no pair is safe across
+likely leads, use a reserve that resists or is immune to the most dangerous
+attack and can switch in while its partner applies pressure. Do not treat
+a type advantage as proof of survival; consider damage modifiers and bulk.
 """.strip()
 
 TURN_STRATEGY = """
@@ -43,7 +54,9 @@ Compare a few realistic pairs of legal actions:
   likely switches and revealed immunities.
 - Use a switch, Protect or setup when it prevents losing an important attacker
   or is likely to save turns overall. On a forced replacement, bring the best
-  immediate answer to the visible opponents.
+  immediate answer to the visible opponents. When choosing a switch-in,
+  check whether it can survive the strongest plausible hit on arrival and
+  whether the resulting pair shares a weakness to an opposing spread move.
 
 At every decision, assess the lead using remaining team HP, remaining Pokemon
 and immediate knockout threats. Include reserves when estimating team HP,
