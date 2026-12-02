@@ -2,7 +2,10 @@
 
 This agent uses AltruAgent's official starter to connect and validate actions.
 Its model chooses draft picks, the four Pokémon to bring, the two leads, and
-the moves, targets, or switches for both slots. Each turn it reassesses the
+the moves, targets, or switches for both slots. At preview, it compares
+likely opposing leads and selects four with complementary matchups, keeping
+important counters available for the threats they are best suited to handle.
+Each turn it reassesses the
 active opponents and coordinates both slots to seek faster, reliable
 knockouts. It presses a lead, preserves HP and looks for a comeback when
 behind, and protects a likely total-HP lead near match timeout. The starter retries invalid

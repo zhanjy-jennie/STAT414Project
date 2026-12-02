@@ -25,16 +25,27 @@ sets that can survive a likely single hit and still threaten the attacker.
 """.strip()
 
 PREVIEW_STRATEGY = """
-Bring four that can handle the revealed opposing roster. Lead with a pair
-that can threaten immediate knockouts across several likely opposing leads.
-Use reserves to cover immunities, defensive matchups and weakened targets
-with fast attacks or priority. Treat the opponent's actual leads as unknown.
-Compare each lead pair against the opponent's strongest credible attacks
-from preview. Prefer pairs where both can survive likely opening hits and
-one spread move cannot easily knock out both. If no pair is safe across
-likely leads, use a reserve that resists or is immune to the most dangerous
-attack and can switch in while its partner applies pressure. Do not treat
-a type advantage as proof of survival; consider damage modifiers and bulk.
+Use matchup allocation (Tian Ji's horse racing): rank each of our Pokemon
+by its matchup against specific opposing threats. Compare the actual sets,
+resistances, coverage, bulk, speed and support. A generally weaker Pokemon
+may be the best answer to a particular opponent.
+
+From the revealed roster, identify likely opposing lead pairs and reserves.
+Compare a few plausible groups of four and their lead pairs. Assign the
+lowest-cost reliable answer to each threat, and preserve a scarce counter
+for the opponent it is uniquely suited to handle. If there is no clean
+answer to their strongest attacker, use a durable or disruptive teammate
+to contain it while the partner creates a favorable knockout elsewhere.
+Trade a less essential Pokemon only when the expected gain in knockouts,
+position or remaining team HP justifies the trade.
+
+Choose two leads that work together against several likely opposing leads.
+Watch for shared weaknesses to strong spread moves and consider whether both
+can survive the opening hits. Choose two reserves with concrete roles:
+cover a dangerous matchup the leads cannot handle and finish or stabilize
+the battle when the opponent brings in its remaining Pokemon. Prefer four
+with another viable plan if the opponent leads unexpectedly; their actual
+choices are hidden.
 """.strip()
 
 TURN_STRATEGY = """
@@ -57,6 +68,9 @@ Compare a few realistic pairs of legal actions:
   immediate answer to the visible opponents. When choosing a switch-in,
   check whether it can survive the strongest plausible hit on arrival and
   whether the resulting pair shares a weakness to an opposing spread move.
+  Reassign matchups as opposing Pokemon are revealed. Use a reliable answer
+  already on the field where possible, and preserve a reserve that is the
+  team's best remaining answer to a later threat.
 
 At every decision, assess the lead using remaining team HP, remaining Pokemon
 and immediate knockout threats. Include reserves when estimating team HP,
