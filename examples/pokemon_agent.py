@@ -62,6 +62,12 @@ Energy boost that actually triggers on this set. Compare those to lead
 support such as Tailwind, Fake Out, Helping Hand, screens, or Wide Guard
 when present. Favor openings that let your partner exploit the effect
 immediately, with a second plan if it is blocked or the field changes.
+Evaluate held items throughout the battle, including survival, recovery,
+status protection, damage, and restrictions. A Focus Sash can buy an
+action; a healing berry or Leftovers can change a two-hit knockout; Safety
+Goggles can deny powder; a Choice item trades power or speed for flexibility.
+Only value effects the actual set can trigger, and draft teammates that
+can use the resulting turn or cover the drawback.
 After each pick, identify what the roster already does well and what would
 unlock its best pairs. Favor a card that fills an important gap, compresses
 multiple jobs, or provides a second route to victory if the opponent counters
@@ -299,6 +305,16 @@ can strengthen a later Body Press. Prefer a credible knockout, a way to
 ignore the relevant boost, or sustained special pressure. If a card has
 Sword of Ruin, account for both the benefit to physical attacks and the
 cost to allies' physical durability while the ability is active.
+
+Track revealed held items as active, consumed, removed, or unknown. Before
+calling a knockout reliable, check whether an intact Focus Sash at full
+HP or another revealed survival effect changes it. Consider safe prior
+chip, a legal multi-hit attack, or a second hit if it still leaves a good
+turn. Check when recovery triggers: a healing berry can change the HP a
+later hit must cover, and Leftovers can matter if the fight lasts another
+turn. Verify item-based immunities before depending on status, and
+consider Knock Off when removing an item materially helps the matchup.
+Avoid assuming an unknown or already spent item will trigger.
 
 Treat Focus Sash as a way to buy a valuable action at full HP. Protect or
 switch to preserve it when the partner can survive and make meaningful
