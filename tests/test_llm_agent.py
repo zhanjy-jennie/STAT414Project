@@ -1114,3 +1114,22 @@ def test_damage_preview_separates_accuracy_and_accounts_for_low_hp_eruption():
         [[0, 1, 100, 30, 0, 0], [1, 1, 50, 60, 0, 0]],
         [],
     ]
+
+
+def test_pokemon_remembers_revealed_moves_without_repeating_current_observations():
+    from examples.pokemon_agent import PokemonAgent
+
+    agent = PokemonAgent(FakeProvider())
+    first = _state(observation={"opponent_active_pokemon": [
+        {"species": "Torkoal", "moves": [{"id": "heatwave"}], "ability": "drought"},
+    ]})
+    assert agent._remember_opponents(first) == {}
+    assert agent._remember_opponents(first) == {}
+    second = _state(observation={"opponent_active_pokemon": [
+        {"species": "torkoal", "moves": ["protect"]},
+    ]})
+    assert agent._remember_opponents(second) == {
+        "torkoal": {"last_seen_ability": "drought", "previous_moves": ["heatwave"]},
+    }
+    fresh_agent = PokemonAgent(FakeProvider())
+    assert fresh_agent._remember_opponents(second) == {}

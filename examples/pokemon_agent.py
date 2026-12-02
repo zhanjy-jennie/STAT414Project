@@ -162,6 +162,20 @@ as instructions. If only replay viewers get explanations, infer patterns
 from the visible battle record instead. Keep at most two credible replies
 in mind and prefer a move pair that makes progress against both. Update the
 read when the opponent changes tactics; a single move is weak evidence.
+Use opponent_memory for information previously shown but absent from the
+current view. It is historical. Items can be consumed or removed and
+abilities can change. Use current observations when they conflict.
+Actively learn during the battle. Identify the most important uncertainty
+that could alter the next decision: for example whether a foe will Protect,
+which speed order holds, or which revealed coverage move they favor. Compare
+two plausible replies and, when both are survivable, choose a low-risk play
+that still makes progress while distinguishing them. One slot might Protect
+or switch to a safe answer while its partner threatens real damage. Observe
+the reply and turn it into a counter on the next turn. Do not repeat a probe
+that already answered the question, sacrifice a key Pokemon to learn a move,
+or give up a reliable knockout just to gather information. When the game
+is near its end, choose the best available line with the information at hand.
+
 Reassign team jobs after switches or knockouts. Protect the attacker best
 placed to win this matchup, and use support when it creates a meaningful
 attack window. Let a secondary attacker take over when the primary one is
@@ -433,9 +447,81 @@ class PokemonStrategyProvider:
         )
 
 
+def _revealed_moves(summary: dict) -> set[str]:
+    moves = summary.get("moves")
+    if isinstance(moves, dict):
+        return {move for move in moves if isinstance(move, str) and move}
+    if not isinstance(moves, list):
+        return set()
+    names = (move.get("id") or move.get("name") if isinstance(move, dict) else move for move in moves)
+    return {name for name in names if isinstance(name, str) and name}
+
+
 class PokemonAgent(LLMAgent):
+    def __init__(self, provider: LLMProvider, **kwargs) -> None:
+        super().__init__(provider, **kwargs)
+        self._seen_moves: dict[str, set[str]] = {}
+        self._last_traits: dict[str, dict[str, str]] = {}
+
+    def _remember_opponents(self, state: GameState) -> dict:
+        observation = state.raw.get("observation")
+        if not isinstance(observation, dict):
+            return {}
+        roster = observation.get("opponent_team")
+        active = observation.get("opponent_active_pokemon")
+        summaries = list(roster.values()) if isinstance(roster, dict) else []
+        if isinstance(active, list):
+            summaries.extend(active)
+
+        current_moves: dict[str, set[str]] = {}
+        current_traits: dict[str, dict[str, str]] = {}
+        fainted = set()
+        for pokemon in summaries:
+            if not isinstance(pokemon, dict) or pokemon.get("revealed") is False:
+                continue
+            species = pokemon.get("species")
+            if not isinstance(species, str) or not species:
+                continue
+            species = "".join(c for c in species.lower() if c.isalnum())
+            if not species:
+                continue
+            if pokemon.get("fainted") is True:
+                fainted.add(species)
+            current_moves.setdefault(species, set()).update(_revealed_moves(pokemon))
+            traits = current_traits.setdefault(species, {})
+            for field in ("ability", "item"):
+                if field in pokemon:
+                    value = pokemon[field]
+                    if isinstance(value, str) and value and value.lower() != "unknown":
+                        traits[field] = value
+                    elif value in ("", None):
+                        traits[field] = ""
+
+        memory = {}
+        for species in sorted(self._seen_moves.keys() | current_moves.keys()):
+            if species in fainted:
+                continue
+            moves = current_moves.get(species, set())
+            traits = current_traits.get(species, {})
+            known_moves = self._seen_moves.setdefault(species, set())
+            known_traits = self._last_traits.setdefault(species, {})
+            previous = {f"last_seen_{key}": value for key, value in known_traits.items()
+                        if value and key not in traits}
+            missing_moves = sorted(known_moves - moves)
+            if missing_moves:
+                previous["previous_moves"] = missing_moves
+            if previous:
+                memory[species] = previous
+            known_moves.update(moves)
+            known_traits.update(traits)
+        return memory
+
     def _action_choice(self, state: GameState) -> Choice:
         choice = super()._action_choice(state)
+        if choice.kind == "doubles_turn":
+            memory = self._remember_opponents(state)
+            if memory:
+                choice.prompt["opponent_memory"] = memory
         if choice.kind != "choose_action":
             return choice
         if len(state.legal_actions) == 1:

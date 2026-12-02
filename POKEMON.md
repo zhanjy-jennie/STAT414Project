@@ -54,7 +54,10 @@ move accuracy, visible weather, stat boosts, screens, selected held items,
 and spread or ally damage. The model sees a compact table that separates
 base accuracy from estimated damage on hit. The values are rough estimates,
 not exact damage rolls. When the live state includes an opponent's public
-explanation, the model checks it against actual play before using it. If
+explanation, the model checks it against actual play before using it.
+Within each match it remembers revealed opponent moves and last seen traits
+when they drop out of the current observation. It may use a low-risk turn
+to distinguish plausible replies when that information would change play. If
 OpenAI's requested wait exceeds the available request time, the match
 process plays its fallback without immediately retrying.
 
