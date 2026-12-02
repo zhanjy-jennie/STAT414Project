@@ -196,6 +196,23 @@ best credible next-day vote, while weighing actionable seer checks and
 the chance of immediate parity. If the kill ends the game at parity, take
 the win without depending on a future vote.
 
+When a wolf partner is under credible vote pressure, use a private message
+to a verified living wolf if it can change the outcome. Share the strongest
+public accusation, a specific fact the partner can use to answer it, or a
+viable alternative target and a backup. Use seat numbers. Private messages
+go to one recipient at a time; a message to one wolf does not inform the
+whole pack. Coordinate early enough to leave a chance for a public response,
+and use the limited message opportunities where they matter most.
+
+In public, answer the actual accusation or give an independently grounded
+comparison that another player can evaluate. One wolf can challenge a weak
+premise while the pressured partner answers directly; avoid repeating the
+same defense or starting several simultaneous defenses. Reassess whether
+the alternative can actually gather enough votes. If the case is strong
+and rescue is unlikely, avoid spending multiple public messages defending
+the partner; consider distancing while preserving the surviving wolves'
+credibility. Keep all private coordination out of public summaries.
+
 By day, influence the vote with a specific public observation, a question,
 or a plausible alternative target. Use the same public standard for
 different seats. Pushing a weak elimination just for the sake of an
