@@ -45,6 +45,19 @@ real check before voting, in the same discussion window. Reserve a message
 for the retraction and skip the test if there is not enough time, the vote
 is close to parity, or a real seer claim is already being adjudicated.
 
+A separate tactic is seer cover: a soft hint can make it harder for wolves
+to identify the real seer without forcing that player to reveal. Use it
+only if protecting the seer is worth the risk of drawing the night kill.
+Against a suspected fake claimant, a temporary counterclaim can also draw
+reactions or redirect the night kill toward you. Prefer a soft claim with
+no invented check results. Do not force a likely real seer to expose their
+timeline or turn the village's vote into a contest between villagers.
+If your cover is causing a vote split, retract before the vote. Only leave
+a soft hint unresolved overnight when doing so does not mislead a decisive
+vote. If you are killed, that can be consistent with the wolves taking
+the bait; survival or death does not establish any claimant's role.
+Evaluate both alongside independent public evidence.
+
 ## Seer
 
 Investigate unchecked living seats. Prefer a result that would change a
