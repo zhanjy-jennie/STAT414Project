@@ -1057,3 +1057,19 @@ def test_tactical_fallback_can_save_the_early_hit_for_the_other_foe():
     action = choice.fallback()
     assert action["slot_0"]["target"] == 2
     assert action["slot_1"]["target"] == 1
+
+
+def test_pokemon_draft_logs_ranked_available_picks_without_changing_selected_action():
+    from examples.pokemon_agent import PokemonAgent
+
+    logs = []
+    provider = FakeProvider(_answer(
+        action_id="draft_pick:b",
+        priority_list=["draft_pick:b", "draft_pick:c", "draft_pick:c", "draft_pick:a"],
+    ))
+    agent = PokemonAgent(provider, log=logs.append)
+    result = agent.choose_action(_state(*_draft("a", "b", "c"), phase="draft"), POKEMON)
+    assert result.action.action_id == "draft_pick:b"
+    assert "[draft] Priority: Draft b > Draft c > Draft a" in logs
+    assert "priority_list" in provider.calls[0]["schema"]["required"]
+    assert "Draft c" not in result.reasoning_summary

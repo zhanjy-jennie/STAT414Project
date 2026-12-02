@@ -4,6 +4,9 @@ from functools import partial
 
 from dotenv import load_dotenv
 
+from altruagent import GameState
+from examples.llm.base import Choice
+
 from examples.llm import pokemon
 
 from examples.llm.providers import LLMProvider, provider_from_env
@@ -56,6 +59,15 @@ After each pick, identify what the roster already does well and what would
 unlock its best pairs. Favor a card that fills an important gap, compresses
 multiple jobs, or provides a second route to victory if the opponent counters
 the primary plan.
+
+For every draft decision, make a priority list of up to three currently
+legal action IDs. Put the actual pick first, then the best distinct
+alternatives. Rank by role scarcity and the chance rivals pick it before
+your next turn as well as raw matchup value. Check the draft order if
+shown: if you have consecutive picks, plan the pair together. When the
+opponent picks before you again, secure a scarce enabler or counter early
+if the other job has viable substitutes. Re-rank after every opponent pick.
+Keep the priority list out of the public reasoning summary.
 """.strip()
 
 PREVIEW_STRATEGY = """
@@ -86,6 +98,10 @@ block the proposed priority disruption. If the four chosen Pokemon rely on
 being faster, look for a bulky pivot, a slow attacker, a legal way to reverse
 Trick Room, or a reserve that can keep dealing damage under it. Check that the
 team can still make progress if its best early attacker is lost.
+Identify a second damage plan in case a slower bulky lead cannot protect
+the main attacker. For example, when priority threatens the main attacker,
+bring a partner or reserve that can pressure the priority user and its
+likely partner without repeatedly giving up attacks to pivot.
 Choose two leads that work together against several likely opposing leads.
 Watch for shared weaknesses to strong spread moves and consider whether both
 can survive the opening hits. Choose two reserves with concrete roles:
@@ -130,6 +146,23 @@ acting, compare double offense with Protect, a safe switch plus a partner
 attack, and an earlier knockout or disruption of the threatening foe. Credit
 only damage that the line is likely to deliver. An intentional trade is fine
 if the surviving partner can still execute a clear winning plan.
+
+Before depending on a control move, verify separately whether its damage and
+its control effect will work on the intended target. Fake Out may deal damage
+without flinching an Inner Focus user; apply Armor Tail, priority and type
+immunities where relevant. For Encore, check the target's last move and
+whether a switch defeats the plan. For Taunt or other disruption, check legal
+targeting, known protections, and whether the move resolves before the threat.
+When the effect is uncertain, compare the line where it fails against
+reliable damage or switching. Never credit a free turn from a blocked effect.
+
+After an opponent replaces its opening Pokemon, reassess its new pair and
+our remaining win condition. If Protect plus a switch buys safety, plan what
+the incoming Pokemon will threaten next turn. If we have been forced into
+repeated defensive pivots while the other side gains knockouts, look for a
+safe way to remove or disable one source of pressure. When one foe remains,
+double-target if it offers the safest finish and avoid unnecessary recoil
+or accuracy risk when a legal, reliable finishing attack is available.
 
 When the opponent can set Trick Room, check which of our actions can prevent
 it before the setter moves. Account for Fake Out targeting the partner meant
@@ -226,11 +259,38 @@ class PokemonStrategyProvider:
 
 
 class PokemonAgent(LLMAgent):
-    def _action_choice(self, state):
+    def _action_choice(self, state: GameState) -> Choice:
         choice = super()._action_choice(state)
-        if choice.kind == "choose_action" and len(state.legal_actions) == 1:
+        if choice.kind != "choose_action":
+            return choice
+        if len(state.legal_actions) == 1:
             choice.forced_action = choice.fallback()
+        elif state.phase == "draft":
+            self._add_draft_priority(choice)
         return choice
+
+    def _add_draft_priority(self, choice: Choice) -> None:
+        labels = {option["action_id"]: option["label"] for option in choice.prompt["legal_actions"]}
+        choice.schema["properties"]["priority_list"] = {
+            "type": "array", "items": {"type": "string", "enum": list(labels)},
+        }
+        choice.schema["required"].append("priority_list")
+        build = choice.build
+
+        def build_and_log(answer: dict):
+            selected = build(answer)
+            picks = [selected.action_id]
+            ranked = answer.get("priority_list")
+            if isinstance(ranked, list):
+                for action_id in ranked:
+                    if isinstance(action_id, str) and action_id in labels and action_id not in picks:
+                        picks.append(action_id)
+                        if len(picks) == 3:
+                            break
+            self._log("[draft] Priority: " + " > ".join(labels[pick] or pick for pick in picks))
+            return selected
+
+        choice.build = build_and_log
 
 
 def create_agent() -> PokemonAgent:

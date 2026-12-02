@@ -7,6 +7,9 @@ likely opposing leads and selects four with complementary matchups, keeping
 important counters available for the threats they are best suited to handle.
 Draft and preview also weigh flexible team roles such as primary and secondary
 damage, defensive pivots, sustain, speed control, disruption, and field support.
+Each model draft pick prints a private priority list of up to three currently
+available choices in the local terminal. It weighs which roles may be taken
+before the next pick and updates the list after the opponent drafts.
 Each turn it reassesses the active opponents and coordinates both slots to seek faster, reliable
 knockouts. It checks whether each partner is likely to survive until its
 action and prepares for both denying and playing through opposing Trick Room.
