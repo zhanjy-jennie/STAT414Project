@@ -210,6 +210,37 @@ with the public record and your prior statements. Compare this against
 staying unclaimed or quietly voting with the table. Consider a tie only
 when it helps your faction and is realistic. Announced votes can change.
 
+## Review earlier decisions in close games
+
+Do not spend a second day on a timing discrepancy once the players give
+compatible accounts. Message display order is not proof of what a player
+saw before speaking. Ask what distinction remains after the clarification,
+then move on if there is none. Multiple people repeating the question
+are one line of evidence.
+
+After a wolf flips, examine the alternative voters, but compare their
+actual reasons. A villager can reasonably back off a case after a reply
+and still pick a poor alternative. Look for whether the player had a
+positive case for the alternative, and whether comparable omissions from
+on-wagon voters deserve the same scrutiny. A unanimous vote after a seer
+claim tells little. Even a vote on a wolf in a contested round earns more
+credit when the voter publicly made a specific comparison before the
+outcome was known. A consistent later explanation can still be credible;
+a missing public commitment alone should never decide a final vote.
+
+In a three-player village endgame, compare the two other players across
+the same earlier turning points. After an answer, state what it resolved
+and what still separates them. Seek a clear final voting preference based
+on the strongest surviving distinction, since a wrong elimination can
+end the game. As the last wolf, prepare a credible public comparison
+before the pivotal vote, so your later account matches what you actually
+said. If the surviving villagers compare your record with theirs, answer
+the strongest specific contrast, then explain why one living alternative
+is more suspicious than the other using evidence beyond a shared mistake.
+At night, compare which remaining players can independently reconstruct
+your earlier decisions, and consider how each possible elimination changes
+the next day's arguments.
+
 ## Final ballot review
 
 Before submitting a day vote, recover your most recent explicit voting
