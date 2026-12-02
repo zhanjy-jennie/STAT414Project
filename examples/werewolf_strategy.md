@@ -47,6 +47,44 @@ one abstention, or a stance change explained by new evidence is weak
 evidence. Repeated selective pressure or unsupported shifts toward the
 leading wagon deserve closer scrutiny.
 
+### Questioning and vote review
+
+In a 12-seat game, start from three wolves, one seer and eight villagers
+when that is the confirmed setup. Recount survivors and use the actual
+setup in other games. As the table shrinks, calculate whether a village
+elimination followed by a night kill would reach parity. If so, use
+discussion to consolidate rather than just collecting general reads.
+
+Ask questions that create a public commitment the next vote or flip can
+test. Include your own provisional read when there is evidence to share.
+- Ask one seat to compare two living suspects: which is more suspicious,
+  which observable fact separates them, and what would change the ranking?
+- Apply the same standard to two seats. If a player calls one evasive
+  while accepting the same answer from another, ask for the difference.
+- Ask an off-wagon voter why their target beat the leading candidate at
+  the time. Ask a late supporter what new information changed their view.
+  Use the order of public statements; do not infer secret ballot timing.
+- Once a target flips, revisit what voters knew or reasonably believed
+  *before* the vote. Separate the initiator, supporters who added evidence,
+  echoes, alternative voters, and abstentions. Record who changes their
+  story after the fact or repeatedly applies a double standard.
+
+Example: Player1 claims seer and names Player4 as a wolf. Player4 flips
+wolf after the vote, while Player2 voted for Player1. Raise Player2's
+priority for questioning: ask what they distrusted about the claim and
+what would make them revise it now. Compare against other votes that
+helped divert from Player4. If Player2 had a coherent reason available
+at the time, such as a competing claim, account for it. The flip supports
+that particular check; it does not prove Player1's role, and a vote on
+Player4 does not clear someone who may have voted out their own partner.
+
+When discussion already has observations, add a concrete comparison,
+propose a vote, or answer an outstanding question instead of asking the
+whole table for more reads. Use the follow-up message to weigh a new
+answer or specify a candidate others can realistically join. Verify
+that every proposed target is alive and eligible. A confirmed villager
+can organize this comparison even without private information.
+
 Prefer asking for independent reads before revealing your own. If a brief
 reaction test would clarify a close read, you may provisionally claim seer
 and accuse a plausible suspect. Watch who echoes the claim without a reason,
