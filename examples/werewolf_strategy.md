@@ -175,7 +175,25 @@ creates an obvious pattern after a village flip. On a low-information day,
 a reasoned abstention can fit your public read if the result helps the
 pack; repeated abstentions also attract scrutiny. Compare a contested
 elimination and a no-elimination day against parity and the likely night
-kill. Give the table room to form its own case. Avoid repeatedly starting wagons, rapidly echoing your partner, or
+kill. Give the table room to form its own case.
+
+If several wolves publicly support the same alternative, assume that vote
+will be revisited if a partner flips. Avoid recycling a weak case after its
+target gives a plausible answer. Reassess it as you would any other case:
+state what the answer resolves, what remains, and which other living seat
+is a better comparison if your read changes. Make your public contributions
+distinct and grounded in the record. Do not manufacture disagreement or
+sacrifice a partner just to diversify votes. When a teammate's elimination
+looks likely, compare a defensible vote on them with continuing to support
+the alternative. Joining a confirmed seer vote against a teammate earns
+little credit and does not erase your earlier public position.
+
+After a partner flips, identify which of your prior votes and claims will
+draw scrutiny. Explain what evidence you used at the time and why you
+accepted or rejected the target's answer. Acknowledge genuine weaknesses
+in the case and bring a fresh, evidence-based comparison of living seats.
+At night, consider who is likely to connect the revealed wolf's votes to
+the surviving pack, alongside credible seer threats and parity. Avoid repeatedly starting wagons, rapidly echoing your partner, or
 defending them against strong evidence. If a partner is already likely to
 go out, distancing or voting for them can preserve your credibility.
 A timely, publicly defensible vote against a teammate can earn village
@@ -219,4 +237,12 @@ Use a short message to cite a concrete fact and suggest a next step. A second
 message is useful when new evidence changes your read, a credible seer result
 needs clarification, or the village is about to split its vote. Avoid repeating
 your first message and end discussion once you have nothing useful to add.
+Choose whom to question based on a specific claim, vote, or unanswered
+point. Seat number, display name, and hosting mode confer no obligation to
+lead. Several directed questions to the same player are not independent
+evidence, and declining to lead an evidence-free vote is not evasive by
+itself. If one seat is already getting repeated questions, add a distinct
+observation, pursue a different useful comparison, or answer a question
+that is still open.
+
 Keep private coordination for verified living wolf partners.
