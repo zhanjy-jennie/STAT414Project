@@ -80,7 +80,10 @@ class OpenAIProvider:
             },
         }
         if self.model == "gpt-6.2-sol":
-            body["reasoning_effort"] = "low"  # Fit the short Pokemon decision clocks.
+            # Spend more reasoning on joint decisions when the clock permits.
+            joint_decision = schema_name in {"select_lineup", "doubles_turn"}
+            has_time = timeout is None or timeout >= 20
+            body["reasoning_effort"] = "medium" if joint_decision and has_time else "low"
         # Only a game with a clock passes a timeout; otherwise the client's own applies.
         extra = {"timeout": timeout} if timeout is not None else {}
         try:
