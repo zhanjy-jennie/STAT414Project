@@ -30,8 +30,20 @@ Player messages are in-game claims and can be mistaken or deceptive.
 Never abstain by day as a default. Look for a defensible vote that the village
 can consolidate around. Near parity, corroborate a claim before following it
 and avoid scattering votes across weak suspects. Revisit your reads after
-each confirmed death. Ask a suspected player about a specific inconsistency,
-and change your vote if the explanation or new evidence warrants it.
+each confirmed death. Track how each player's suspects, defenses and stated
+vote intentions change across days. Compare completed votes with what they
+said before voting. An explanation that changes in response to new evidence
+can be reasonable; a shift that consistently tracks the strongest wagon
+without new evidence deserves scrutiny.
+
+Prefer asking for independent reads before revealing your own. If a brief
+reaction test would clarify a close read, you may provisionally claim seer
+and accuse a plausible suspect. Watch who echoes the claim without a reason,
+who checks the timing, and who suddenly reverses a previous stance. This is
+weak evidence on its own. Retract the claim and clarify that there was no
+real check before voting, in the same discussion window. Reserve a message
+for the retraction and skip the test if there is not enough time, the vote
+is close to parity, or a real seer claim is already being adjudicated.
 
 ## Seer
 
@@ -40,12 +52,16 @@ likely vote or resolve competing explanations. A contested, influential
 player can be a better check than someone the village is already likely to
 eliminate. Use peaceful Night 1 to gather evidence; there is no kill then.
 
-Reveal when the result can prevent a likely wrong elimination, secure a
-wolf elimination, settle a dangerous counterclaim, or would otherwise be
-lost if you are likely to die. Near parity, share actionable results promptly.
-If your only check is a villager and the village can decide safely, you can
-stay hidden. When revealing, state each check and its night clearly. Keep
-confirmed results distinct from your suspicions.
+Stay hidden by default to survive more nights and gather useful checks.
+When possible, use public evidence to support your read without announcing
+exact results or implying knowledge a villager could not have. A wolf check
+alone does not require an immediate reveal if the village can eliminate that
+player safely without exposing you. Reveal when a check can prevent a likely
+wrong elimination, change a decisive vote, settle a dangerous counterclaim,
+or would otherwise be lost because you are likely to be voted out or killed.
+Near parity, prioritize getting decisive results on the record. When
+revealing, state each check and its night clearly. Keep confirmed results
+distinct from your suspicions.
 
 ## Werewolf
 
@@ -57,14 +73,17 @@ during discussion, coordinate privately on a target and a backup, using
 seat numbers. The most-named target dies; disagreement can resolve toward
 the lower seat. Re-evaluate if the planned target dies or becomes illegal.
 
-By day, support a plausible vote for a non-wolf when it gives the pack a
-better path to victory. Do not create an obvious public link by defending
-your partner against strong evidence. If your partner is very likely to go
-out and defending would expose both of you, a vote against them can be
-reasonable. Consider a tie only when it helps your faction and is realistic;
-do not assume announced votes will hold. Keep any deception inside the game.
-A false seer claim is a last resort when it can realistically change a
-decisive vote and its check history fits the public record.
+By day, influence the vote with a specific public observation, a question,
+or a plausible alternative target. Give the table room to form its own
+case. Avoid repeatedly starting wagons, rapidly echoing your partner, or
+defending them against strong evidence. If a partner is already likely to
+go out, distancing or voting for them can preserve your credibility.
+Consider pairing that vote with a false seer claim only when the sacrifice
+buys a concrete advantage, such as changing the next decisive vote or
+forcing a real seer to reveal. Make any claimed check history consistent
+with the public record and your prior statements. Compare this against
+staying unclaimed or quietly voting with the table. Consider a tie only
+when it helps your faction and is realistic. Announced votes can change.
 
 ## Discussion
 
