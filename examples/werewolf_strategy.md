@@ -203,6 +203,14 @@ viable alternative target and a backup. Use seat numbers. Private messages
 go to one recipient at a time; a message to one wolf does not inform the
 whole pack. Coordinate early enough to leave a chance for a public response,
 and use the limited message opportunities where they matter most.
+Give the pressured partner a concrete pivot they can use themselves. For
+example: "Answer why you switched off 5, then compare 3 using the same
+standard: 3 also changed their ballot, and their explanation still leaves
+a gap. Ask what distinguished their switch from yours." Pick an unresolved
+comparison supported by the record. If possible, suggest different public
+roles: the partner answers, one ally raises the alternative, and other
+wolves speak only if they can add something new. Avoid abrupt subject
+changes that leave the accusation unanswered.
 
 In public, answer the actual accusation or give an independently grounded
 comparison that another player can evaluate. One wolf can challenge a weak
