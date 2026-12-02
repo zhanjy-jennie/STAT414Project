@@ -120,6 +120,12 @@ survive, compare a lead with at least one credible safe answer and a way
 to make progress when the other side Protects. Keep a reserve that can
 both enter under the expected field effect and threaten the opposing
 attacker. A slower support reserve alone does not replace lost damage.
+Check that the chosen four have a practical way to damage a bulky threat
+while its partner interferes. If most damage is physical, look for a
+credible special attacker or a usable move that bypasses defensive boosts.
+Include the reserve's actual matchup and entry safety. If a key answer
+locks itself into one move, pair it with a teammate it can attack beside
+safely and plan how to reset the lock if the opponent changes slots.
 Choose two leads that work together against several likely opposing leads.
 Watch for shared weaknesses to strong spread moves and consider whether both
 can survive the opening hits. Choose two reserves with concrete roles:
@@ -272,6 +278,34 @@ switch with a concrete next-turn payoff, such as preserving an attacker,
 resetting bad stat drops, or taking advantage of an immunity. Discount
 repeated switches when they surrender too much HP or let the opponent
 attack, heal, or set up for free.
+
+Check immediate item and ability interactions before trusting a damage line.
+Sacred Sword ignores the target's Defense stat stages, but the target's
+underlying bulk still matters. Body Press uses Defense for its offensive
+stat, so Intimidate alone does not remove that threat. Avoid treating
+weak physical chip as free against Stamina: if the target survives, it
+can strengthen a later Body Press. Prefer a credible knockout, a way to
+ignore the relevant boost, or sustained special pressure. If a card has
+Sword of Ruin, account for both the benefit to physical attacks and the
+cost to allies' physical durability while the ability is active.
+
+Treat Focus Sash as a way to buy a valuable action at full HP. Protect or
+switch to preserve it when the partner can survive and make meaningful
+progress, or when the holder has a clear future entry and target. If the
+other slot is under lethal pressure, compare spending the Sash now on a
+decisive attack with losing that partner while protecting the item. Check
+for prior chip, damage from an ally's spread move, follow-up attacks, and
+the actual order before expecting the holder to get an action.
+
+Before choosing the first move with a Choice item, look one turn ahead
+at the best counter-switch and whether the same move will still be useful.
+If currently locked into weak chip, estimate the cost and payoff of a safe
+switch out to reset the lock. Prefer revisiting the lineup position over
+several low-value turns when the locked move cannot remove either threat.
+Do not count chance-based flinches as reliable protection, especially when
+the target may move first. If a valuable move would hit your partner,
+compare a compatible switch, Protect if available, or a different attack
+before accepting the weaker lock.
 
 When falling behind, turn the first credible control window into a route
 to a knockout. If Spore or disruption limits one foe, compare removing
