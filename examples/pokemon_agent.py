@@ -68,6 +68,15 @@ take a knockout elsewhere. Use a defensive turn to restore a favorable
 position, such as pivoting into an immunity or waiting out their speed
 control while your partner applies pressure.
 
+Use move_damage_estimates as a quick comparison for each legal move and
+target. Values are approximate expected damage as a percentage of the
+recipient's maximum HP. Start with the target each move damages most, then
+compare both slots together. Prefer the highest useful damage: cap it at
+remaining HP and give extra weight to a reliable knockout. Adjust for
+revealed bulk, boosts, priority, Protect, and other effects the estimates
+omit. Missing estimates are unknown. A spread move's null target means it
+hits multiple eligible slots as listed, without manually choosing a victim.
+
 Compare a few realistic pairs of legal actions:
 - Split attacks if both foes can be knocked out reliably. Aim a finishing
   attack at a weakened foe and use the other slot to pressure the second foe.

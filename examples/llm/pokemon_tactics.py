@@ -102,7 +102,7 @@ def _attack(option, move, target, attacker, ally, foes):
 
 
 def rank_doubles(options, build, observation):
-    """Return the best validated action and whether every legal choice is identical."""
+    """Return the best validated action, whether it is forced, and move estimates."""
     own = _board(observation, "active_pokemon")
     foes = _board(observation, "opponent_active_pokemon")
     hp = [_hp(foe) for foe in foes]
@@ -123,6 +123,41 @@ def rank_doubles(options, build, observation):
 
     choices = [list(_choices(slot)) for slot in options]
     scored = [[evaluate(slot, answer) for answer in choices[slot]] for slot in range(2)]
+    damage_preview = []
+    for slot, answers in enumerate(choices):
+        moves = {}
+        for answer, (damage, friendly, _, _) in zip(answers, scored[slot]):
+            index = answer["option"]
+            option = options[slot][index]
+            if option["type"] != "move":
+                continue
+            targets = {
+                str(i + 1): round(hit * 100, 1)
+                for i, (hit, foe) in enumerate(zip(damage, foes))
+                if foe and hp[i] > 0 and (hit > 0 or answer["target"] == i + 1)
+            }
+            if not targets:
+                continue
+            entry = moves.setdefault(index, {
+                "option": index, "move_id": option["move_id"], "target_choices": [],
+            })
+            entry["target_choices"].append({
+                "target": answer["target"],
+                "estimated_foe_max_hp_pct": targets,
+                "estimated_ally_max_hp_pct": round(friendly * 100, 1),
+            })
+        for entry in moves.values():
+            hits = [
+                (amount, int(foe))
+                for choice in entry["target_choices"]
+                for foe, amount in choice["estimated_foe_max_hp_pct"].items()
+            ]
+            highest = max(amount for amount, _ in hits)
+            entry["highest_damage_foe_slots"] = sorted({
+                foe for amount, foe in hits if amount == highest and amount > 0
+            })
+        damage_preview.append({"slot": slot, "moves": list(moves.values())})
+
     best_action, best_score, first_action, forced = None, float("-inf"), None, True
     for i, j in product(range(len(choices[0])), range(len(choices[1]))):
         try:
@@ -144,4 +179,4 @@ def rank_doubles(options, build, observation):
                     score += 0.08
         if score > best_score:
             best_action, best_score = action, score
-    return best_action, forced and best_action is not None
+    return best_action, forced and best_action is not None, damage_preview

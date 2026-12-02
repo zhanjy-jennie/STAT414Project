@@ -131,9 +131,14 @@ def doubles_choice(action: LegalAction, state: GameState, *, tactical: bool = Fa
         return {"type": "doubles_turn", "slot_0": slot_0, "slot_1": slot_1}
 
     forced_action = None
+    damage_preview = {}
     if tactical:
         observation = state.raw.get("observation")
-        ranked, forced = rank_doubles(options, build, observation if isinstance(observation, dict) else {})
+        ranked, forced, estimates = rank_doubles(
+            options, build, observation if isinstance(observation, dict) else {}
+        )
+        if any(slot["moves"] for slot in estimates):
+            damage_preview = {"move_damage_estimates": estimates}
         if ranked is not None:
             fallback = ranked
         if forced:
@@ -155,6 +160,7 @@ def doubles_choice(action: LegalAction, state: GameState, *, tactical: bool = Fa
                 for number, slot in enumerate(slots)
             ],
             "target_legend": template.get("target_legend"),
+            **damage_preview,
             "instructions": (
                 "For each of slot_0 and slot_1, pick one option index from that slot's options. "
                 "For a move whose targets list is non-empty, target must be one of those integers; "

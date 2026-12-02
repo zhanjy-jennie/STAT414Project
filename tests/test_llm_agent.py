@@ -1019,3 +1019,23 @@ def test_long_retry_after_falls_back_without_another_request():
     assert agent.choose_action(state, POKEMON).action.action_id == "draft_pick:a"
     assert agent.choose_action(state, POKEMON).action.action_id == "draft_pick:a"
     assert len(requests) == 1
+
+
+def test_damage_preview_identifies_best_target_and_retains_legal_options():
+    from examples.llm import pokemon
+
+    electric = {**_move("thunderbolt", [1, 2]), "move_type": "electric"}
+    state = _state(
+        _doubles([electric], [{"type": "pass"}]),
+        observation={"opponent_active_pokemon": [
+            {"types": ["ground"], "current_hp_fraction": 1},
+            {"types": ["water"], "current_hp_fraction": 1},
+        ]},
+    )
+    choice = pokemon.doubles_choice(state.legal_actions[0], state, tactical=True)
+    estimate = choice.prompt["move_damage_estimates"][0]["moves"][0]
+    assert estimate["highest_damage_foe_slots"] == [2]
+    assert estimate["target_choices"][0]["estimated_foe_max_hp_pct"] == {"1": 0}
+    assert choice.fallback()["slot_0"]["target"] == 2
+    assert choice.build({"slot_0": {"option": 0, "target": 1},
+                         "slot_1": {"option": 0, "target": None}})["slot_0"]["target"] == 1
