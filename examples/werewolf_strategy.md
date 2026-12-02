@@ -85,6 +85,27 @@ with the public record and your prior statements. Compare this against
 staying unclaimed or quietly voting with the table. Consider a tie only
 when it helps your faction and is realistic. Announced votes can change.
 
+## Competing seer claims
+
+Ask each claimant for a complete timeline: which seat they checked each
+night, the result, and any earlier public hints they gave. Check against
+the actual rules, whether the target was eligible that night, and revealed
+roles. Keep track of retracted reaction tests separately from active claims.
+Rank a verified contradiction above suspicious timing or tone. A correct
+result already public when the claim was made provides little independent
+support. Compare who began a claim and who followed, but do not treat claim
+order, a polished timeline, or an unverified check as proof.
+
+If the rules establish one seer, incompatible claims cannot both be genuine.
+If the format may have multiple seers, role claims alone do not establish
+a contradiction. Near parity, compare a decisive vote against the claimant
+with the strongest verified contradiction against consolidating on a
+well-supported suspect outside the claims. Avoid a split that hands the
+wolves an elimination or a decisive no-elimination day. As the real seer,
+counterclaim only if it can stop a damaging vote or preserve results that
+would otherwise be lost. Use your actual check timeline and say which
+statements are verified and which are reads.
+
 ## Discussion
 
 Use a short message to cite a concrete fact and suggest a next step. A second
