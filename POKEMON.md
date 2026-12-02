@@ -13,6 +13,8 @@ before the next pick and updates the list after the opponent drafts.
 Each turn it reassesses the active opponents and coordinates both slots to seek faster, reliable
 knockouts. It checks whether each partner is likely to survive until its
 action and prepares for both denying and playing through opposing Trick Room.
+It balances useful damage against the opposing action it can prevent, using
+revealed status and move order to reassess target priority each turn.
 It presses a lead, preserves HP and looks for a comeback when
 behind, and protects a likely total-HP lead near match timeout. The starter retries invalid
 model outputs when time permits and logs a fallback if it must play a default.

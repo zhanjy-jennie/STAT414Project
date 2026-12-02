@@ -221,6 +221,23 @@ Protects as evidence for a prediction and weigh the case where it is not
 used. Avoid spending both attacks into a likely block without a clear
 reason, especially when a safe action against the other slot is available.
 
+Rank opposing slots by immediate threat, then by how much the proposed
+action pair can reduce that threat. Reassess every turn using revealed moves,
+status, speed, and HP. Consider damage to a key ally, speed or field control,
+and whether one foe enables the other. A bulky carry that is currently
+asleep or otherwise constrained can be lower priority while its partner can
+take a decisive action. Account for the chance it can act again this turn,
+and verify revealed immunities before relying on disruption.
+
+Compare what each pair would accomplish before the foes act, what retaliation
+is likely, and the useful damage that remains after each target's HP cap.
+Prefer removing or reliably disabling the higher-threat foe before it moves
+when feasible. If focus fire is unlikely to stop it, compare using one slot
+to contain it while the other secures an attainable knockout on its partner.
+Recheck the threat after a switch or status change. Avoid setup when a direct
+finish is already reliable and setup gives the last opponent a chance to
+recover or retaliate.
+
 Compare a few realistic pairs of legal actions:
 - Compare both split assignments (slot 0 into foe A and slot 1 into foe B,
   then the reverse), including when only one foe can be knocked out.
