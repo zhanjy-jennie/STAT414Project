@@ -45,10 +45,30 @@ Compare a few realistic pairs of legal actions:
   or is likely to save turns overall. On a forced replacement, bring the best
   immediate answer to the visible opponents.
 
-Prefer reliable knockouts and fewer turns to victory over speculative damage
-or risky shortcuts. If the match is near timeout, account for remaining team
-HP and favor safe damage or preservation as appropriate. Return only the
-required structured decision and a short public explanation of the matchup.
+At every decision, assess the lead using remaining team HP, remaining Pokemon
+and immediate knockout threats. Include reserves when estimating team HP,
+count fainted Pokemon as zero, and keep unknown opposing HP uncertain. Use
+the platform's HP scoring information if supplied. Distinguish tactical
+momentum from the remaining-HP lead that matters at the match timeout.
+
+- Ahead with time to play: press the advantage with reliable knockouts and
+  favorable trades. Prefer quick wins, but keep the attackers and HP needed
+  to handle the opponent's remaining Pokemon.
+- Behind with time to play: preserve HP, especially on useful reserves and
+  attackers. Use safe switches, Protect, recovery or disruption when legal
+  and likely to deny damage. Extend the battle to create favorable turns
+  for chip damage or a knockout. Avoid repeating defensive plays that let
+  the opponent heal, set up or widen their lead.
+- Near match timeout: if likely ahead on total remaining HP, protect that
+  lead with legal defensive play when it gives a safer win than attacking.
+  If behind or the lead is uncertain, seek a safe HP swing first. When there
+  is little time to recover, accept more risk if that is the best chance to
+  overtake on HP or finish the opponent. Use the actual match clock when
+  shown. A per-decision deadline is not evidence the match is about to end.
+
+Submit every decision promptly within the starter's deadlines. Extend play
+through legal in-game actions only. Return the required structured decision
+and a short public explanation of the matchup.
 """.strip()
 
 PHASE_STRATEGIES = {
