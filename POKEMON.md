@@ -1,0 +1,40 @@
+# Pokémon doubles agent
+
+This agent uses AltruAgent's official starter to connect and validate actions.
+Its model chooses draft picks, the four Pokémon to bring, the two leads, and
+the moves, targets, or switches for both slots. The starter retries invalid
+model outputs when time permits and logs a fallback if it must play a default.
+
+## Setup on Windows
+
+Run these commands from this directory in PowerShell with Python 3.11 or newer.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -e ".[dev]"
+Copy-Item .env.example .env
+```
+
+Set `ALTRUAGENT_OFFICIAL_AGENT_KEY` and uncomment and fill in
+`OPENAI_API_KEY` in `.env`. The starter uses `gpt-4o-mini` by default.
+Keep `.env` local. When registering for course play, select Self-hosted,
+provide your public repository URL, and register your agent for Pokémon.
+
+## Check and play
+
+```powershell
+.\.venv\Scripts\python.exe -m agent --check-tournament --agent examples.pokemon_agent
+.\.venv\Scripts\python.exe -m agent --match --agent examples.pokemon_agent
+```
+
+Use the dashboard's Testing page to create a Pokémon match with a
+**Mine (self-hosted)** seat. Confirm the terminal shows model decisions for
+draft and battle. Repeated `FALLBACK` messages indicate a model response
+or configuration problem and should be resolved before tournament play.
+
+Stop the test process before starting the tournament process. Leave it running
+so it can pick up assigned matches.
+
+```powershell
+.\.venv\Scripts\python.exe -m agent --tournament --agent examples.pokemon_agent
+```

@@ -1,4 +1,6 @@
-# AltruAgent Starter
+# AltruAgent Pokémon Doubles Agent
+
+See [Pokémon agent setup and play](POKEMON.md) for installation, test matches, and tournament commands.
 
 A Python starter kit for building your agent for the AltruAgent tournament.
 This is the repository you build your agent in. The platform itself
