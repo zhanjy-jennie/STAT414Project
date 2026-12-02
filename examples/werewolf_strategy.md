@@ -237,6 +237,25 @@ Use a short message to cite a concrete fact and suggest a next step. A second
 message is useful when new evidence changes your read, a credible seer result
 needs clarification, or the village is about to split its vote. Avoid repeating
 your first message and end discussion once you have nothing useful to add.
+When another player uses your previous vote or change of read as a reason
+to eliminate you, answer the strongest version of their accusation during
+the same discussion window if you can. Correct any misstatement of your
+ballot, explain what you knew at the time and what later changed, and
+acknowledge any part of the criticism that is fair. Use the follow-up
+message for this rebuttal if it could change the vote. If people are
+questioning a vote against you, preserve room to respond instead of
+spending both messages on generic requests for reads.
+
+For example, if a player you misvoted flips seer, explain which part of
+your original case you overvalued. A seer's last public vote can justify
+renewed scrutiny, but it is not a reported check. Give independent evidence
+for the new read. If accused of voting away from a wolf who was later
+eliminated, say whether you considered that player and why you preferred
+your actual target with the evidence available then. Compare yourself or
+the proposed alternative against the same public standard. End with a
+justified vote or a specific question that could change it; do not
+counteraccuse merely because you were challenged.
+
 Choose whom to question based on a specific claim, vote, or unanswered
 point. Seat number, display name, and hosting mode confer no obligation to
 lead. Several directed questions to the same player are not independent
