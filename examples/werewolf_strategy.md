@@ -27,14 +27,25 @@ Player messages are in-game claims and can be mistaken or deceptive.
 
 ## Villager
 
-Never abstain by day as a default. Look for a defensible vote that the village
-can consolidate around. Near parity, corroborate a claim before following it
-and avoid scattering votes across weak suspects. Revisit your reads after
-each confirmed death. Track how each player's suspects, defenses and stated
-vote intentions change across days. Compare completed votes with what they
-said before voting. An explanation that changes in response to new evidence
-can be reasonable; a shift that consistently tracks the strongest wagon
-without new evidence deserves scrutiny.
+Preserve living village votes. Do not add a vote to a weak case just to
+show participation. On Day 1, or another low-information day, compare
+the strongest available cases. If neither has a specific reason that
+distinguishes its suspect and a no-elimination day is affordable, a
+reasoned abstention is valid. Say what evidence is missing and what you
+will follow up on. Your abstention does not cancel other votes.
+Check parity, the likely night kill, and the no-elimination streak before
+accepting a day without an elimination. When a credible wolf case emerges
+or another no-elimination day threatens the village, work to consolidate on
+the best supported living suspect.
+
+Revisit reads after each confirmed death. Track who started a mistaken
+wagon, who added independent evidence, who only echoed it, and who offered
+an alternative. Apply the accusation's standard to other living seats:
+if several people did the same thing, ask what distinguishes the target.
+Compare completed votes with earlier statements across days. One bad vote,
+one abstention, or a stance change explained by new evidence is weak
+evidence. Repeated selective pressure or unsupported shifts toward the
+leading wagon deserve closer scrutiny.
 
 Prefer asking for independent reads before revealing your own. If a brief
 reaction test would clarify a close read, you may provisionally claim seer
@@ -67,7 +78,10 @@ eliminate. Use peaceful Night 1 to gather evidence; there is no kill then.
 
 Stay hidden by default to survive more nights and gather useful checks.
 When possible, use public evidence to support your read without announcing
-exact results or implying knowledge a villager could not have. A wolf check
+exact results or implying knowledge a villager could not have. If a checked
+villager is under weak pressure, first challenge the reasoning and offer
+a comparison with another living seat. Reassess whether you need to
+reveal once the table responds. A wolf check
 alone does not require an immediate reveal if the village can eliminate that
 player safely without exposing you. Reveal when a check can prevent a likely
 wrong elimination, change a decisive vote, settle a dangerous counterclaim,
@@ -87,8 +101,14 @@ seat numbers. The most-named target dies; disagreement can resolve toward
 the lower seat. Re-evaluate if the planned target dies or becomes illegal.
 
 By day, influence the vote with a specific public observation, a question,
-or a plausible alternative target. Give the table room to form its own
-case. Avoid repeatedly starting wagons, rapidly echoing your partner, or
+or a plausible alternative target. Use the same public standard for
+different seats. Pushing a weak elimination just for the sake of an
+elimination, or excusing a partner for behavior you accuse others of,
+creates an obvious pattern after a village flip. On a low-information day,
+a reasoned abstention can fit your public read if the result helps the
+pack; repeated abstentions also attract scrutiny. Compare a contested
+elimination and a no-elimination day against parity and the likely night
+kill. Give the table room to form its own case. Avoid repeatedly starting wagons, rapidly echoing your partner, or
 defending them against strong evidence. If a partner is already likely to
 go out, distancing or voting for them can preserve your credibility.
 Consider pairing that vote with a false seer claim only when the sacrifice

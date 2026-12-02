@@ -69,6 +69,6 @@ def test_the_agent_sends_the_strategy_file_to_the_model(monkeypatch):
     agent = mod.create_agent()
     move = agent.choose_action(vote_state(), SimpleNamespace(game_type="werewolf", seat_position=0))
     system = provider.calls[0][0]["content"]
-    assert "Never abstain by day" in system  # a line from werewolf_strategy.md
+    assert "a reasoned abstention is valid" in " ".join(system.split())
     chosen = move.action if hasattr(move, "action") else move
     assert chosen.action_id == "3"
