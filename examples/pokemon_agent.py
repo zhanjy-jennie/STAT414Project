@@ -71,6 +71,18 @@ action; a healing berry or Leftovers can change a two-hit knockout; Safety
 Goggles can deny powder; a Choice item trades power or speed for flexibility.
 Only value effects the actual set can trigger, and draft teammates that
 can use the resulting turn or cover the drawback.
+After checking type coverage and team roles, make usable bonuses an
+explicit draft priority. Compare the real payoff from the card's item,
+ability, moves and likely partners. Look for any effect that turns a
+specific loss into a win: reaching an earlier knockout through damage,
+surviving a hit through reduction, immunity or a survival item, keeping
+a key attacker alive through recovery, or gaining a useful turn through
+speed, field effects, status protection, disruption or a safe pivot.
+Give extra weight to reliable, repeatable effects and scarce one-use
+effects that can decide a key turn. Compare trigger conditions, chances
+of activating in this matchup, who benefits, and any tradeoffs such as
+recoil or move lock. A reliable bonus can break a close tie or justify an
+earlier pick when the roster already covers the missing role.
 After each pick, identify what the roster already does well and what would
 unlock its best pairs. Favor a card that fills an important gap, compresses
 multiple jobs, or provides a second route to victory if the opponent counters
@@ -83,7 +95,7 @@ a reserve attacker can still be dangerous without its preferred field effect.
 
 For every draft decision, make a priority list of up to three currently
 legal action IDs. Put the actual pick first, then the best distinct
-alternatives. Rank by role scarcity and the chance rivals pick it before
+alternatives. Rank by role scarcity, usable bonuses, and the chance rivals pick it before
 your next turn as well as raw matchup value. Check the draft order if
 shown: if you have consecutive picks, plan the pair together. When the
 opponent picks before you again, secure a scarce enabler or counter early
