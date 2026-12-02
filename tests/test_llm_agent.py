@@ -1070,7 +1070,8 @@ def test_pokemon_draft_logs_ranked_available_picks_without_changing_selected_act
     assert result.action.action_id == "draft_pick:b"
     assert "[draft] Priority: Draft b > Draft c > Draft a" in logs
     assert "priority_list" in provider.calls[0]["schema"]["required"]
-    assert "Draft c" not in result.reasoning_summary
+    assert result.reasoning_summary == "Draft pick locked in."
+    assert any("Because it is good." in entry for entry in logs)
 
 
 def test_damage_preview_accounts_for_sun_screens_and_sacred_sword():
@@ -1161,3 +1162,28 @@ def test_damage_preview_recomputes_weather_ball_for_the_current_weather(weather,
     choice = pokemon.doubles_choice(state.legal_actions[0], state, tactical=True)
     rows = choice.prompt["move_damage_estimates"][0]
     assert [rows[0][3], rows[1][4]] == foe_damage
+
+
+def test_pokemon_public_battle_summary_hides_private_tactics():
+    from functools import partial
+
+    from examples.llm import pokemon
+    from examples.pokemon_agent import PokemonAgent
+
+    logs = []
+    provider = FakeProvider(_answer(
+        slot_0={"option": 0, "target": 2},
+        slot_1={"option": 0, "target": None},
+        reasoning_summary="Save our reserve for Trick Room.",
+    ))
+    agent = PokemonAgent(
+        provider, log=logs.append,
+        adapters={"doubles_turn": partial(pokemon.doubles_choice, tactical=True)},
+    )
+    result = agent.choose_action(
+        _state(_doubles([_move("tackle", [1, 2])], [{"type": "pass"}]), observation={"turn": 3}),
+        POKEMON,
+    )
+    assert result.action["slot_0"]["target"] == 2
+    assert result.reasoning_summary == "Turn 3: choices locked in."
+    assert any("Save our reserve for Trick Room." in entry for entry in logs)

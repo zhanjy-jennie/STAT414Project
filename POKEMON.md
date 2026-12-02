@@ -19,6 +19,9 @@ It presses a lead, preserves HP and looks for a comeback when
 behind, and protects a likely total-HP lead near match timeout. The starter retries invalid
 model outputs when time permits and logs a fallback if it must play a default.
 
+Battle replays receive a short selection status. Decision explanations
+and draft priorities remain in the local terminal.
+
 ## Setup on Windows
 
 Run these commands from this directory in PowerShell with Python 3.11 or newer.

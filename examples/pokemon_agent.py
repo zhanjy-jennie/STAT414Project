@@ -4,7 +4,7 @@ from functools import partial
 
 from dotenv import load_dotenv
 
-from altruagent import GameState
+from altruagent import DecisionContext, GameState, WithReasoning
 from examples.llm.base import Choice
 
 from examples.llm import pokemon
@@ -40,6 +40,9 @@ with the matchup. Consider any useful role the available cards support:
   effects when sets can create or exploit them, including conflicts between
   teammates' plans.
 
+Identify actual sets that can establish, replace, reverse, or exploit
+weather, terrain, rooms, speed control, or side-wide protection. Pair
+an enabler with at least one beneficiary if that interaction matters.
 These examples are open-ended. Add a matchup-specific role when it solves a
 real problem. Favor coverage, redundancy and a clear win condition over filling
 a role checklist. A bulky lead does not automatically draw attacks in doubles.
@@ -315,6 +318,21 @@ line with the credible replacement-weather line. Check which weather will
 actually be in force when each move resolves. Do not carry a previous
 damage or speed estimate into changed conditions.
 
+Consider field control proactively. Evaluate legal field-changing moves
+or switches as soon as the field is unfavorable or about to change. Compare its effect before the
+opponent acts and over the next useful turns against attacking immediately.
+
+Track each effect independently. Trick Room changes order within priority
+brackets, not weather; it can help a slower opposing attacker, so compare
+both lead pairs and likely reserves before setting or reversing it.
+Tailwind changes Speed. Weather and terrain can be replaced by their own
+legal setters. Other rooms, Gravity, screens and guards can matter if the
+actual format and legal options offer them. Check exactly which moves and
+Pokemon benefit, whether the setter can act, and how long the effect can
+be exploited. Keep a backup when the opponent can deny or undo the change.
+If the field helps both sides, judge the net benefit instead of opening a
+field effect reflexively.
+
 Recalculate weather-dependent move type and power (including Weather Ball),
 changes to fire/water damage, and revealed ability triggers. For
 Protosynthesis, use the actual boosted stat when known; a Speed boost
@@ -514,6 +532,21 @@ class PokemonAgent(LLMAgent):
         super().__init__(provider, **kwargs)
         self._seen_moves: dict[str, set[str]] = {}
         self._last_traits: dict[str, dict[str, str]] = {}
+
+    def choose_action(self, state: GameState, context: DecisionContext):
+        decision = super().choose_action(state, context)
+        if not isinstance(decision, WithReasoning):
+            return decision
+        # The parent logs the tactical explanation locally. Publish only status.
+        if state.phase == "draft":
+            summary = "Draft pick locked in."
+        elif state.phase == "team_preview":
+            summary = "Lineup locked in."
+        else:
+            observation = state.raw.get("observation")
+            turn = observation.get("turn") if isinstance(observation, dict) else None
+            summary = f"Turn {turn}: choices locked in." if type(turn) is int and turn > 0 else "Choices locked in."
+        return WithReasoning(decision.action, summary)
 
     def _remember_opponents(self, state: GameState) -> dict:
         observation = state.raw.get("observation")
