@@ -1039,3 +1039,21 @@ def test_damage_preview_identifies_best_target_and_retains_legal_options():
     assert choice.fallback()["slot_0"]["target"] == 2
     assert choice.build({"slot_0": {"option": 0, "target": 1},
                          "slot_1": {"option": 0, "target": None}})["slot_0"]["target"] == 1
+
+
+def test_tactical_fallback_can_save_the_early_hit_for_the_other_foe():
+    from examples.llm import pokemon
+
+    early = {**_move("quickattack", [1, 2]), "priority": 1}
+    later = {**_move("flamethrower", [1, 2]), "move_type": "fire", "base_power": 100}
+    state = _state(
+        _doubles([early], [later]),
+        observation={"opponent_active_pokemon": [
+            {"types": ["grass"], "current_hp_fraction": 0.25},
+            {"types": ["water"], "current_hp_fraction": 1.0},
+        ]},
+    )
+    choice = pokemon.doubles_choice(state.legal_actions[0], state, tactical=True)
+    action = choice.fallback()
+    assert action["slot_0"]["target"] == 2
+    assert action["slot_1"]["target"] == 1

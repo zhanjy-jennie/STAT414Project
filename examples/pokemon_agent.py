@@ -78,8 +78,15 @@ omit. Missing estimates are unknown. A spread move's null target means it
 hits multiple eligible slots as listed, without manually choosing a victim.
 
 Compare a few realistic pairs of legal actions:
-- Split attacks if both foes can be knocked out reliably. Aim a finishing
-  attack at a weakened foe and use the other slot to pressure the second foe.
+- Compare both split assignments (slot 0 into foe A and slot 1 into foe B,
+  then the reverse), including when only one foe can be knocked out.
+  If either attacker can finish foe A, give that job to the attacker who
+  gives up less useful damage on foe B. For example, let the slower partner
+  finish A while the faster partner hits B if this preserves the knockout
+  and improves the combined result. Extra damage beyond A's remaining HP
+  adds no value. Prefer the earlier knockout when waiting lets A take a
+  consequential action, heal, or disable the slower partner. Check priority
+  and speed before counting either knockout as safe.
 - Focus fire when both hits are needed to remove a major threat. Prefer a
   knockout before that foe acts when the speed and priority order allows it.
 - Use spread damage when it advances both knockouts and ally damage is worth
