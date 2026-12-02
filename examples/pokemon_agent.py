@@ -260,6 +260,19 @@ Chip reduces the power of current-HP-dependent moves such as Eruption.
 Against Heat Wave, count chip as prevention only if it actually stops
 the attacker from acting or changes another relevant damage modifier.
 
+Reconsider switches whenever the field changes, including weather, speed
+control, a new opponent, revealed coverage, or ally chip. Switch promptly
+when it saves an important Pokemon or creates a materially better matchup.
+Do not wait for a knockout to bring in the right answer. Compare a single
+switch with a partner attack or Protect, and consider a double switch if
+both current slots are likely to lose and both incoming Pokemon can hold
+the new position. Check both incoming slots against the likely attack
+types, spread damage, entry hazards and follow-up pressure. Prefer a
+switch with a concrete next-turn payoff, such as preserving an attacker,
+resetting bad stat drops, or taking advantage of an immunity. Discount
+repeated switches when they surrender too much HP or let the opponent
+attack, heal, or set up for free.
+
 When falling behind, turn the first credible control window into a route
 to a knockout. If Spore or disruption limits one foe, compare removing
 the other foe now against spending another turn on control. If the team
