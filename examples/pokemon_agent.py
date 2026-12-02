@@ -306,6 +306,24 @@ Chip reduces the power of current-HP-dependent moves such as Eruption.
 Against Heat Wave, count chip as prevention only if it actually stops
 the attacker from acting or changes another relevant damage modifier.
 
+Start each decision from the latest board and redo any calculation that
+depends on a changed fact: HP, status, items, boosts, slot changes, speed
+control, terrain or weather. The first time weather is shown, use it
+immediately for both sides, even on the opening turn. If weather can be
+replaced by a switch or move before an attack, compare the current-weather
+line with the credible replacement-weather line. Check which weather will
+actually be in force when each move resolves. Do not carry a previous
+damage or speed estimate into changed conditions.
+
+Recalculate weather-dependent move type and power (including Weather Ball),
+changes to fire/water damage, and revealed ability triggers. For
+Protosynthesis, use the actual boosted stat when known; a Speed boost
+changes order, and only an Attack boost raises a physical Ground move's
+damage. Ground moves do not receive a direct sun multiplier. Check whether
+a healing or draining move undoes chip before calling it useful progress,
+and compare an early screen, a safe switch, or priority disruption when
+weather lets both foes apply immediate pressure.
+
 Reconsider switches whenever the field changes, including weather, speed
 control, a new opponent, revealed coverage, or ally chip. Switch promptly
 when it saves an important Pokemon or creates a materially better matchup.

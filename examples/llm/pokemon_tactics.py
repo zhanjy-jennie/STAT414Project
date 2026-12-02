@@ -27,6 +27,15 @@ TYPE_CHART = {
     "fairy": ("fighting dragon dark", "fire poison steel", ""),
 }
 
+SUN = {"sunnyday", "sun", "harshsunlight"}
+RAIN = {"raindance", "rain", "primordialsea"}
+WEATHER_BALL_TYPES = (
+    (SUN | {"desolateland"}, "fire"),
+    (RAIN, "water"),
+    ({"sandstorm", "sand"}, "rock"),
+    ({"hail", "snow", "snowscape"}, "ice"),
+)
+
 ABILITY_IMMUNITIES = {
     "ground": {"levitate"},
     "water": {"waterabsorb", "stormdrain", "dryskin"},
@@ -134,18 +143,25 @@ def _attack(option, move, target, attacker, ally, foes, weather, screens, ally_s
     power = move.get("base_power") or option.get("base_power") or 0
     if not isinstance(power, (int, float)) or power <= 0:
         return (0, 0), 0
+    move_id = _id(option.get("move_id"))
     move_type = _id(move.get("type") or option.get("move_type"))
+    if move_id == "weatherball":
+        weather_type = next((element for conditions, element in WEATHER_BALL_TYPES if weather & conditions), None)
+        if weather_type:
+            move_type = weather_type
+            # Some observations may already report the effective power.
+            if power == 50:
+                power = 100
     spread = _id(move.get("target") or option.get("target"))
     stab = 1.5 if move_type in map(_id, attacker.get("types") or []) else 1
-    move_id = _id(option.get("move_id"))
     category = _id(move.get("category") or option.get("category"))
     # A rough damage fraction for ranking, without hidden stats or exact KO claims.
     damage = 0.004 * power * stab
     if move_id in {"eruption", "waterspout", "dragonenergy"}:
         damage *= _hp(attacker)
-    if weather & {"sunnyday", "sun", "harshsunlight"} and move_type in {"fire", "water"}:
+    if weather & SUN and move_type in {"fire", "water"}:
         damage *= 1.5 if move_type == "fire" or move_id == "hydrosteam" else 0.5
-    elif weather & {"raindance", "rain"} and move_type in {"fire", "water"}:
+    elif weather & RAIN and move_type in {"fire", "water"}:
         damage *= 1.5 if move_type == "water" else 0.5
 
     def against(defender, side_screens):

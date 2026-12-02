@@ -1133,3 +1133,31 @@ def test_pokemon_remembers_revealed_moves_without_repeating_current_observations
     }
     fresh_agent = PokemonAgent(FakeProvider())
     assert fresh_agent._remember_opponents(second) == {}
+
+
+@pytest.mark.parametrize(
+    "weather, foe_damage",
+    [
+        ({}, [20, 20]),
+        ({"sunnyday": 1}, [120, 30]),
+        ({"raindance": 1}, [45, 180]),
+    ],
+)
+def test_damage_preview_recomputes_weather_ball_for_the_current_weather(weather, foe_damage):
+    from examples.llm import pokemon
+
+    weather_ball = {
+        **_move("weatherball", [1, 2]), "category": "special",
+        "base_power": 50, "move_type": "normal",
+    }
+    state = _state(
+        _doubles([weather_ball], [{"type": "pass"}]),
+        observation={
+            "weather": weather,
+            "active_pokemon": [{"species": "Pelipper", "types": ["water", "flying"]}, {}],
+            "opponent_active_pokemon": [{"types": ["grass"]}, {"types": ["fire"]}],
+        },
+    )
+    choice = pokemon.doubles_choice(state.legal_actions[0], state, tactical=True)
+    rows = choice.prompt["move_damage_estimates"][0]
+    assert [rows[0][3], rows[1][4]] == foe_damage
