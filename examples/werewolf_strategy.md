@@ -210,6 +210,27 @@ with the public record and your prior statements. Compare this against
 staying unclaimed or quietly voting with the table. Consider a tie only
 when it helps your faction and is realistic. Announced votes can change.
 
+## Final ballot review
+
+Before submitting a day vote, recover your most recent explicit voting
+intention from the available discussion. If you plan to change it, identify
+the particular new fact, previously overlooked contradiction, or credible
+change in vote viability that reverses your comparison. A reply can make
+an old case sound clearer without resolving why a player changed targets.
+For an unexplained switch, ask whether the explanation distinguishes the
+new target from the old one and accounts for the timing. If it repeats
+information you already considered and rejected, keep your original
+preference unless another substantial reason changes it.
+
+Consolidation is a means to reach a better outcome, not evidence against
+a target. Near parity, compare the plausible counts for the main candidates,
+including your own ballot, and the cost if either candidate is a villager.
+Compare a possible tie against an imminent miselimination and account for
+the no-elimination streak. Treat announced intentions as uncertain, since
+ballots are hidden. As village, do not join a weaker wagon simply because
+it sounds popular if your original target still has a viable path or your
+original vote could prevent a potentially game-ending miselimination.
+
 ## Competing seer claims
 
 Ask each claimant for a complete timeline: which seat they checked each
