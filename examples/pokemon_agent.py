@@ -154,6 +154,13 @@ credible special attacker or a usable move that bypasses defensive boosts.
 Include the reserve's actual matchup and entry safety. If a key answer
 locks itself into one move, pair it with a teammate it can attack beside
 safely and plan how to reset the lock if the opponent changes slots.
+If bringing a slow primary attacker, choose a realistic way to deliver
+its first strong attack and a backup if that support goes down. For a
+Trick Room setter, check whether it survives a plausible double target
+and whether its partner can suppress both threats, or just one. Do not
+make a frail or exposed setup turn the only route to using your slow
+attacker. Consider an alternative lead, screens, priority disruption, a
+safe pivot, or another attacker that can finish without speed control.
 Choose two leads that work together against several likely opposing leads.
 Watch for shared weaknesses to strong spread moves and consider whether both
 can survive the opening hits. Choose two reserves with concrete roles:
@@ -216,6 +223,25 @@ survives to move, whether its hit can reliably knock out the target,
 whether Protect would invalidate the line, and whether a legal switch
 can survive the projected reply. Missing estimates are unknown. A spread move's null target means it
 hits multiple eligible slots as listed, without manually choosing a victim.
+
+For a slow, HP-dependent attacker such as Torkoal, estimate its HP at
+the instant it would act after faster attacks. Base Eruption's value on
+that HP, not its start-of-turn HP. Compare a fixed-power alternative such
+as Heat Wave at the resulting HP. Give either move zero damage in a line
+where the attacker is likely to faint or flinch first. Check Fake Out
+eligibility when an opposing Pokemon just entered; compare denying that
+action, attack redirection, a speed reversal that can resolve in time,
+and Protect plus a partner attack.
+
+Before sacrificing the partner that makes this attacker usable, forecast
+the remaining board. Keep that partner if its disruption, damage, or
+switch option is necessary to prevent a slow one-versus-two. Commit the
+trade if it is likely to remove a foe or creates a credible winning
+follow-up against the survivors. In a one-versus-two, a defensive turn
+earns its place only if a specific change makes next turn better: a
+likely burn knockout, weather or speed-control expiry, or a shift in
+knockout range. If next turn's position is no better, take the best
+remaining chance to win now rather than cycling Protect.
 
 Before crediting damage to either partner, check whether it can actually act.
 Estimate order using move priority, revealed speed modifiers, and Trick Room.
