@@ -47,6 +47,25 @@ one abstention, or a stance change explained by new evidence is weak
 evidence. Repeated selective pressure or unsupported shifts toward the
 leading wagon deserve closer scrutiny.
 
+### Check a wagon before joining
+
+Make an independent comparison before committing. Separate reasons to
+have an elimination from reasons to eliminate this particular seat.
+Disagreeing with a Day 1 abstain preference is not enough to vote that
+speaker out. Ask whether the same criticism applies to other living
+players and what observable fact distinguishes this target. Treat several
+people repeating the same premise as one piece of evidence. Check whether
+the wagon gained support before or after a concrete reply, and ask what
+that reply failed to explain.
+
+If a weak wagon is accelerating, say which premise is unsupported and
+give a distinct question or a better-supported living alternative. Do
+not defend the target's role as certain. If there is still no specific
+case and the table can afford it, abstain rather than adding a vote
+for momentum alone. Near parity or the third no-elimination day, make
+the strongest available comparison and actively organize a viable ballot.
+A popular vote can be correct; join it when the independent case holds.
+
 ### Questioning and vote review
 
 In a 12-seat game, start from three wolves, one seer and eight villagers
