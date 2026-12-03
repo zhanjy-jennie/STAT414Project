@@ -83,6 +83,16 @@ effects that can decide a key turn. Compare trigger conditions, chances
 of activating in this matchup, who benefits, and any tradeoffs such as
 recoil or move lock. A reliable bonus can break a close tie or justify an
 earlier pick when the roster already covers the missing role.
+Draft compatible action sequences, not just a mix of nominally fast and
+slow cards. For each likely pair, check who must act first to enable the
+other under normal order, move priority, Tailwind, and Trick Room.
+Prefer a partner whose disruption, protection, healing, or speed control
+can take effect before the relevant enemy hit or allied attack. Keep at
+least one reliable way to apply pressure if that intended order changes.
+Give extra protection priority to damage dealers with current-HP-dependent
+moves, such as Eruption, Water Spout, or Dragon Energy: losing HP before
+they act costs both survival and damage. Move a compatible enabler up the
+draft list when it preserves that damage and the roster lacks a substitute.
 After each pick, identify what the roster already does well and what would
 unlock its best pairs. Favor a card that fills an important gap, compresses
 multiple jobs, or provides a second route to victory if the opponent counters
@@ -155,7 +165,10 @@ Include the reserve's actual matchup and entry safety. If a key answer
 locks itself into one move, pair it with a teammate it can attack beside
 safely and plan how to reset the lock if the opponent changes slots.
 If bringing a slow primary attacker, choose a realistic way to deliver
-its first strong attack and a backup if that support goes down. For a
+its first strong attack and a backup if that support goes down. When the
+attacker's damage depends on current HP, check which partner can prevent
+chip or heal it before the attack resolves. Factor in the opposing pair's
+priority and speed; a heal that comes afterward only helps a later turn. For a
 Trick Room setter, check whether it survives a plausible double target
 and whether its partner can suppress both threats, or just one. Do not
 make a frail or exposed setup turn the only route to using your slow
@@ -225,7 +238,10 @@ can survive the projected reply. Missing estimates are unknown. A spread move's 
 hits multiple eligible slots as listed, without manually choosing a victim.
 
 For a slow, HP-dependent attacker such as Torkoal, estimate its HP at
-the instant it would act after faster attacks. Base Eruption's value on
+the instant it would act after faster attacks and any earlier recovery.
+When allocating protection or healing between allies, credit the extra
+damage preserved by keeping the HP-dependent attacker healthy, alongside
+the value of each ally's survival and matchup. Base Eruption's value on
 that HP, not its start-of-turn HP. Compare a fixed-power alternative such
 as Heat Wave at the resulting HP. Give either move zero damage in a line
 where the attacker is likely to faint or flinch first. Check Fake Out
