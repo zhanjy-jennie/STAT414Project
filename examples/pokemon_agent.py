@@ -366,6 +366,21 @@ Protects as evidence for a prediction and weigh the case where it is not
 used. Avoid spending both attacks into a likely block without a clear
 reason, especially when a safe action against the other slot is available.
 
+Reassess the opposing lineup's roles when choosing attacks. From revealed
+sets and play, identify the active primary attacker, secondary or special
+damage dealer, durable anchor, and any support that enables their offense.
+When legal pairs offer similar useful damage and knockout reliability,
+prefer suppressing the foe that contributes the most effective offense
+over the next actions. This often means the main attacker or an active
+special attacker rather than the bulkiest target. A low-pressure tank
+can often be contained while its damage dealers are removed, then focused
+down with both allies when safe. Do not confuse bulk with low threat:
+a tank with a dangerous Body Press, effective redirection, meaningful
+healing, setup, or an imminent knockout can become the priority. Reassign
+roles when a reserve enters or a support becomes the main source of
+pressure. Avoid spending both slots attacking a tank that can heal off
+the damage while its partner is free to attack.
+
 Rank opposing slots by immediate threat, then by how much the proposed
 action pair can reduce that threat. Reassess every turn using revealed moves,
 status, speed, and HP. Consider damage to a key ally, speed or field control,
