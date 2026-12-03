@@ -61,7 +61,13 @@ or support when it helps your team secure earlier knockouts. Favor redundant
 answers to likely threats over a lineup that depends on one combo.
 If opposing public strategy points to a specific core, compare a pick
 that disrupts its enabler with a pick that handles its attacker even if
-the setup succeeds. Prioritize a scarce answer when both the opponent's
+the setup succeeds. Use the live pick order to distinguish acting first from responding. If
+the opponent picks before our next turn, secure a scarce answer now when
+the alternative role has substitutes. If we have consecutive picks,
+compare complete pairs before taking the first card. If the opponent
+has already committed, update our response with the actual picks rather
+than drafting against their stated plan alone.
+Prioritize a scarce answer when both the opponent's
 stated plan and the available sets support that read.
 Draft defensively complementary types: cover a teammate's major weakness
 with a resistance or immunity on another useful teammate. Avoid stacking
@@ -276,6 +282,16 @@ earns its place only if a specific change makes next turn better: a
 likely burn knockout, weather or speed-control expiry, or a shift in
 knockout range. If next turn's position is no better, take the best
 remaining chance to win now rather than cycling Protect.
+
+Distinguish the order of information from the order of battle actions.
+A published explanation or a selection submitted earlier does not make
+a Pokemon move first. For each decisive matchup, compare actual switch
+and move order using priority brackets and effective Speed, including
+known items, abilities, status, Tailwind and Trick Room. In a likely
+first-action line, use a reliable knockout or disruption to deny the
+reply. In a likely second-action line, first account for damage, item or
+field changes and disruption before our move resolves. If the order is
+unknown or tied, compare both outcomes rather than assuming we go first.
 
 Before crediting damage to either partner, check whether it can actually act.
 Estimate order using move priority, revealed speed modifiers, and Trick Room.
