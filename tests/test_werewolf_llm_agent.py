@@ -72,3 +72,4 @@ def test_the_agent_sends_the_strategy_file_to_the_model(monkeypatch):
     assert "a reasoned abstention is valid" in " ".join(system.split())
     chosen = move.action if hasattr(move, "action") else move
     assert chosen.action_id == "3"
+    assert move.reasoning_summary == "Choice locked in."

@@ -3,10 +3,9 @@
     python -m agent --check-tournament --agent examples.werewolf_llm_agent
     python -m agent --match --agent examples.werewolf_llm_agent
 
-It is the general LLM agent (examples/llm_agent.py), unchanged, plus one
-addition: the text of examples/werewolf_strategy.md is added to the model's
-instructions on every Werewolf decision. Edit that file to change how your
-agent plays. No code changes are needed.
+The general LLM agent uses examples/werewolf_strategy.md for Werewolf.
+Tactical action explanations stay in the local log. The platform
+receives a role-neutral status for every Werewolf action.
 
 Like llm_agent.py it needs OPENAI_API_KEY (and optionally OPENAI_MODEL) in your
 environment or in the starter's gitignored .env. The key is never printed.
@@ -19,6 +18,8 @@ import json
 from pathlib import Path
 
 from dotenv import load_dotenv
+
+from altruagent import DecisionContext, GameState, WithReasoning
 
 from examples.llm.providers import provider_from_env
 from examples.llm_agent import LLMAgent, _accepts_timeout
@@ -56,7 +57,15 @@ def _is_werewolf(messages) -> bool:
         return False
 
 
-def create_agent() -> LLMAgent:
+class WerewolfAgent(LLMAgent):
+    def choose_action(self, state: GameState, context: DecisionContext):
+        decision = super().choose_action(state, context)
+        if context.game_type == "werewolf" and isinstance(decision, WithReasoning):
+            return WithReasoning(decision.action, "Choice locked in.")
+        return decision
+
+
+def create_agent() -> WerewolfAgent:
     load_dotenv()  # no-op if already loaded; never overrides real env vars
     strategy = STRATEGY_FILE.read_text(encoding="utf-8")
-    return LLMAgent(StrategyProvider(provider_from_env(), strategy))
+    return WerewolfAgent(StrategyProvider(provider_from_env(), strategy))
