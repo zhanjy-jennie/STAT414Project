@@ -22,7 +22,7 @@ from dotenv import load_dotenv
 from altruagent import DecisionContext, GameState, WithReasoning
 
 from examples.llm.providers import provider_from_env
-from examples.llm_agent import LLMAgent, _accepts_timeout
+from examples.llm_agent import LLMAgent, TRANSCRIPT_LIMIT, _accepts_timeout
 
 STRATEGY_FILE = Path(__file__).with_name("werewolf_strategy.md")
 
@@ -58,6 +58,28 @@ def _is_werewolf(messages) -> bool:
 
 
 class WerewolfAgent(LLMAgent):
+    def _remember(self, state: GameState) -> None:
+        start = len(self._transcript)
+        super()._remember(state)
+        game_state = state.raw.get("game_state")
+        day = game_state.get("day") if isinstance(game_state, dict) else None
+        if type(day) is int:
+            for message in self._transcript[start:]:
+                message["day"] = day
+
+    def _ask(self, choice, state: GameState, context: DecisionContext, *, counter: str):
+        if context.game_type == "werewolf":
+            # Store evidence, not inferred roles. Older private coordination stays out.
+            older_public = {}
+            for entry in reversed(self._transcript[:-TRANSCRIPT_LIMIT]):
+                if entry["to"] == "everyone" and entry.get("day") is not None:
+                    older_public.setdefault(entry["from"], entry)
+                if len(older_public) >= 16:
+                    break
+            if older_public:
+                choice.prompt["earlier_public_statements"] = list(reversed(older_public.values()))
+        return super()._ask(choice, state, context, counter=counter)
+
     def choose_action(self, state: GameState, context: DecisionContext):
         decision = super().choose_action(state, context)
         if context.game_type == "werewolf" and isinstance(decision, WithReasoning):

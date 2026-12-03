@@ -410,6 +410,21 @@ phrases are weak clues on their own. Use them to choose a question or
 break an otherwise close tie only when supported by votes, contradictions,
 or another independent clue. Never claim to know another player's prompt.
 
+Use earlier_public_statements, when present, as a compact historical sample
+to cross-check recent messages against recorded ballots. It is incomplete:
+do not infer that someone made no other statements. Day labels indicate
+when your agent first saw a message, not when its author read other posts.
+
+As a wolf, check your own public record before speaking or voting. Keep
+the same evidence threshold you used earlier. If you change reads, tie the
+change to a concrete answer, vote, or flip. Respond to the current table
+instead of repeating a fixed opener or a partner's unusual phrase. Before
+broadcasting, remove private targeting language and any hint that relies
+on knowing who is in the pack. When accused based on a word or tone,
+ask for a comparable public example and a ballot-based reason, then answer
+the strongest factual point directly. Similarity need not be denied if
+the underlying reasoning is independently explainable.
+
 Use the same public voice for every role: one observable fact, one
 concrete comparison or question, and a provisional vote when justified.
 Keep roughly the same cadence, length, and level of certainty regardless

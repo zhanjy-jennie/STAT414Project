@@ -73,3 +73,24 @@ def test_the_agent_sends_the_strategy_file_to_the_model(monkeypatch):
     chosen = move.action if hasattr(move, "action") else move
     assert chosen.action_id == "3"
     assert move.reasoning_summary == "Choice locked in."
+
+
+def test_earlier_public_statements_exclude_old_private_messages():
+    provider = FakeProvider()
+    agent = mod.WerewolfAgent(provider)
+    context = SimpleNamespace(game_type="werewolf", seat_position=0)
+    initial = vote_state()
+    initial.raw["game_state"] = {"day": 1}
+    initial.new_messages = [
+        SimpleNamespace(index=i, sender=i % 3, recipients=[0] if i == 0 else [],
+                        content="old private" if i == 0 else f"public {i}")
+        for i in range(34)
+    ]
+    agent.choose_action(initial, context)
+    supplied = json.loads(provider.calls[0][1]["content"])
+    assert supplied["earlier_public_statements"] == [
+        {"from": "Player1", "to": "everyone", "text": "public 1", "day": 1},
+        {"from": "Player2", "to": "everyone", "text": "public 2", "day": 1},
+        {"from": "Player0", "to": "everyone", "text": "public 3", "day": 1},
+    ]
+    assert "old private" not in provider.calls[0][1]["content"]
