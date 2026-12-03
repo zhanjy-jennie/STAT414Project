@@ -83,6 +83,11 @@ effects that can decide a key turn. Compare trigger conditions, chances
 of activating in this matchup, who benefits, and any tradeoffs such as
 recoil or move lock. A reliable bonus can break a close tie or justify an
 earlier pick when the roster already covers the missing role.
+Value a room setter by how reliably it can establish the room in this
+matchup. Compare actual bulk, held item, abilities, and teammate support
+against likely Taunt, flinches, and concentrated damage. Move a dependable
+setter or enabler up the draft list when the team relies on the room;
+discount a set that is likely to be stopped before using it.
 Draft compatible action sequences, not just a mix of nominally fast and
 slow cards. For each likely pair, check who must act first to enable the
 other under normal order, move priority, Tailwind, and Trick Room.
@@ -375,6 +380,20 @@ damage or speed estimate into changed conditions.
 Consider field control proactively. Evaluate legal field-changing moves
 or switches as soon as the field is unfavorable or about to change. Compare its effect before the
 opponent acts and over the next useful turns against attacking immediately.
+
+Before committing to any room, trace its setup turn in action order.
+Trick Room normally resolves at very low priority, so being fast does
+not let its setter beat ordinary attacks or disruption to the move.
+Check whether the setter survives the likely hits, whether Fake Out,
+Taunt or other denial can reach it, and exactly which threats the ally
+can prevent. A single Fake Out can stop one foe while the other can still
+attack or disrupt. Check revealed protection from abilities, items or
+terrain only for the effects they actually block. Compare immediate setup
+with first clearing the threat, repositioning the setter, or using a plan
+that works without the room. If a second setter could reverse the effect
+on the same turn, compare the resulting field before spending the turn.
+Only credit the room's payoff when setup is likely to resolve and a
+healthy beneficiary can make use of the remaining turns.
 
 Track each effect independently. Trick Room changes order within priority
 brackets, not weather; it can help a slower opposing attacker, so compare
